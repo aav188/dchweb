@@ -248,9 +248,9 @@ html.dark .ipo-mh em{background:#142143;color:#8ab4ff}
 html.dark .ipo-mi{color:#e6e7ec !important}
 html.dark .ipo-mi:hover{background:#272a32}
 html.dark .ipo-s{background:#142143;color:#8ab4ff}
-html.dark .ipo-mi.off{color:#7d8494 !important}
-html.dark .ipo-mi.off .ipo-s{background:#272a32;color:#7d8494}
-html.dark .ipo-mi.off .ipo-n{background:#4a4f5c}
+html.dark .ipo-mi.off{color:#9aa1b0 !important}
+html.dark .ipo-mi.off .ipo-s{background:#272a32;color:#9aa1b0}
+html.dark .ipo-mi.off .ipo-n{background:#525866}
 html.dark .ipo-top .ipo-nav.ipo-open{background:#1b1d23;border-color:#3a3f4a}
 html.dark .ipo-top svg[style*="0059b5"]{color:#8ab4ff !important}
 html.dark .ipo-skip{background:#8ab4ff;color:#00224d}

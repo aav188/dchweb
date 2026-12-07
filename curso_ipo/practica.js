@@ -53,6 +53,8 @@
     currentMode = mode;
     ['quiz', 'cards', 'gaps'].forEach(m => {
       const btn = document.getElementById(`tab-${m}`);
+      if (!btn) return;
+      btn.setAttribute('aria-selected', m === mode ? 'true' : 'false');
       if (m === mode) {
         btn.className = "flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-label-md text-label-md transition-all duration-150 bg-primary-container text-on-primary-container shadow-sm font-semibold";
       } else {
@@ -220,6 +222,17 @@
       };
 
       const score = ((hits / deck.length) * 10).toFixed(1).replace('.0', '');
+      try {
+        const pageKey = (location.pathname.split('/').pop() || 'practica') + (sectionId ? '#' + sectionId : '');
+        const scores = JSON.parse(localStorage.getItem('ipo_quiz_scores') || '{}') || {};
+        const prev = scores[pageKey];
+        const numScore = parseFloat(score);
+        if (!prev || numScore >= prev.score) {
+          scores[pageKey] = { score: numScore, hits, total: deck.length, date: Date.now() };
+          localStorage.setItem('ipo_quiz_scores', JSON.stringify(scores));
+          if (window.IPO && window.IPO.save) window.IPO.save();
+        }
+      } catch (e) {}
       let feedbackMsg = 'Toca repasar el tema.';
       if (hits === deck.length) feedbackMsg = '¡Perfecto! Dominas todo el temario a la perfección.';
       else if (hits / deck.length >= 0.7) feedbackMsg = '¡Muy bien! Un gran resultado, repasa los fallos puntuales.';
@@ -284,12 +297,13 @@
         activeKeyHandler = null;
         const completeCard = document.createElement('div');
         completeCard.className = 'bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] flex flex-col items-center text-center gap-space-md';
+        const topicTitle = (section && section.title) || (document.getElementById('practice-heading') && document.getElementById('practice-heading').textContent.trim()) || 'este apartado';
         completeCard.innerHTML = `
           <div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm">
             <span class="material-symbols-outlined text-[36px]">done_all</span>
           </div>
           <h2 class="font-headline-lg text-headline-lg text-on-surface">¡Todas aprendidas!</h2>
-          <p class="font-body-md text-body-md text-on-surface-variant max-w-md">Has marcado las ${FLASHCARDS.length} tarjetas conceptuales de la introducción al factor humano como sabidas.</p>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-md">Has marcado las ${FLASHCARDS.length} tarjetas conceptuales de «${topicTitle}» como sabidas.</p>
           <button type="button" id="restart-cards-btn" class="px-5 py-2.5 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container font-label-md text-label-md shadow-sm transition-all flex items-center gap-2 mt-2">
             <span class="material-symbols-outlined text-[18px]">refresh</span>
             <span>Reiniciar baraja</span>
@@ -316,7 +330,11 @@
 
       // 3D Card Container
       const scene = document.createElement('div');
-      scene.className = 'w-full h-72 [perspective:1200px] cursor-pointer select-none';
+      scene.className = 'w-full h-72 [perspective:1200px] cursor-pointer select-none rounded-2xl';
+      scene.setAttribute('role', 'button');
+      scene.setAttribute('tabindex', '0');
+      scene.setAttribute('aria-pressed', 'false');
+      scene.setAttribute('aria-label', `Tarjeta ${currentIdx + 1} de ${deck.length}: ${c.f}. Pulsa para ver la definición.`);
 
       const cardInner = document.createElement('div');
       cardInner.className = 'relative w-full h-full duration-500 [transform-style:preserve-3d] transition-transform rounded-2xl shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)]';
@@ -325,8 +343,18 @@
       const toggleFlip = () => {
         isFlipped = !isFlipped;
         cardInner.style.transform = isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
+        scene.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+        scene.setAttribute('aria-label', isFlipped
+          ? `Definición: ${c.b}. Pulsa para volver al concepto.`
+          : `Tarjeta ${currentIdx + 1} de ${deck.length}: ${c.f}. Pulsa para ver la definición.`);
       };
       scene.onclick = toggleFlip;
+      scene.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          toggleFlip();
+        }
+      });
 
       // Front Face
       const front = document.createElement('div');
@@ -485,7 +513,7 @@
           inp.type = 'text';
           inp.spellcheck = false;
           inp.autocomplete = 'off';
-          inp.setAttribute('aria-label', `Hueco para ${answers[0]}`);
+          inp.setAttribute('aria-label', `Hueco ${inputs.length + 1} del texto ${textIdx + 1}`);
           inp.dataset.answers = JSON.stringify(answers);
           inp.className = 'mx-1 px-2.5 py-0.5 rounded-lg bg-surface-container-low font-body-md text-body-md text-on-surface text-center font-medium focus:bg-primary-fixed focus:outline-none transition-colors shadow-sm inline-block';
           inp.style.width = Math.max(5, answers[0].length + 3) + 'ch';
@@ -536,6 +564,8 @@
 
     const scoreIndicator = document.createElement('span');
     scoreIndicator.className = 'font-label-md text-label-md font-semibold text-primary';
+    scoreIndicator.setAttribute('role', 'status');
+    scoreIndicator.setAttribute('aria-live', 'polite');
 
     const btnGroup = document.createElement('div');
     btnGroup.className = 'flex items-center gap-2';

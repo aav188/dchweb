@@ -172,11 +172,13 @@
     }
     var reset = document.getElementById('btn-reset-progress');
     if (reset) reset.addEventListener('click', function () {
-      [K_VISITED, K_LAST, K_SCROLL].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      if (!window.confirm('¿Seguro que quieres reiniciar todo tu progreso en el curso? Esta acción no se puede deshacer.')) return;
+      [K_VISITED, K_LAST, K_SCROLL, 'ipo_modules_completed', 'ipo_quiz_scores'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
       visited = {}; paintProgress();
       if (window.IPO) window.IPO.save();
       var c = document.querySelector('a[href][style*="Continuar"]'); if (c) c.remove();
       if (b && b.parentNode) b.remove();
+      window.dispatchEvent(new CustomEvent('ipo:progress-reset'));
     });
   }
 })();
@@ -205,7 +207,8 @@
         '.ipo-top .ipo-nav.ipo-open .ipo-menu{display:block;position:static;width:auto;border:0;box-shadow:none;padding:0 0 0 12px}' +
         '.ipo-top .ipo-nav.ipo-open .ipo-ml{max-height:none;overflow:visible}' +
       '}' +
-      '@media(max-width:520px){.ipo-top{gap:8px}.ipo-top .ipo-right{gap:8px}.ipo-top .ipo-av:not(.ipo-av-btn){display:none}}' +
+      '@media(max-width:767px){.ipo-top .ipo-ic,.ipo-top .ipo-burger,.ipo-top .ipo-av-btn{width:40px;height:40px}.ipo-top .ipo-btn{height:40px}.ipo-top a.ipo-login{height:40px}}' +
+      '@media(max-width:520px){.ipo-top{gap:8px}.ipo-top .ipo-right{gap:8px}.ipo-top .ipo-av:not(.ipo-av-btn){display:none}.ipo-top a.ipo-login{width:40px}}' +
       '@media(max-width:420px){.ipo-top .ipo-bt{display:none}.ipo-top .ipo-brand{gap:0}}';
     document.head.appendChild(css);
 
@@ -257,7 +260,7 @@
   var SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>';
   if (!document.querySelector('link[href^="dark.css"]')) {
     var link = document.createElement('link');
-    link.rel = 'stylesheet'; link.href = 'dark.css?v=2';
+    link.rel = 'stylesheet'; link.href = 'dark.css?v=3';
     document.head.appendChild(link);
   }
   function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -401,7 +404,7 @@
       '.ipo-guest-a a,.ipo-guest-a button{font:600 13px Inter,system-ui,sans-serif;border-radius:9999px;padding:7px 14px;cursor:pointer;text-decoration:none;border:1px solid transparent}' +
       '.ipo-guest-a a{background:#0059b5;color:#fff}.ipo-guest-a a:hover{background:#00458f}' +
       '.ipo-guest-a button{background:transparent;color:#0059b5;border-color:#c1c6d6}.ipo-guest-a button:hover{background:#f4f3f8}' +
-      '.ipo-guest-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:8px;background:none;color:#5c6270;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}' +
+      '.ipo-guest-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:8px;background:none;color:#5c6270;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}' +
       '.ipo-guest-x:hover{background:#f4f3f8}' +
       '.ipo-guest-x svg{width:16px;height:16px}' +
       '.ipo-toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:10001;background:#1a1b1f;color:#fff;padding:10px 18px;border-radius:9999px;font:500 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center;transition:opacity .3s}' +
@@ -497,4 +500,166 @@
 
   function init() { css(); header(); guestNotice(); toastMsg(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+
+/* Buscador rápido global (⌘K / Ctrl+K y botón #cmd-search-btn en todas las pantallas) */
+(function () {
+  var INDEX = [
+    { t: 'M1 · Fundamentos de IPO', c: 'Módulo 1', d: 'Pilares de la Interacción Persona-Ordenador, usabilidad y UX.', href: 'pilares.html' },
+    { t: 'Usabilidad (ISO 9241-11)', c: 'Módulo 1', d: 'Definición, importancia, beneficios, atributos y usabilidad web.', href: 'usabilidad.html' },
+    { t: 'Experiencia de Usuario (UX)', c: 'Módulo 1', d: 'Factores emocionales, perceptivos y diferencia con usabilidad.', href: 'ux.html' },
+    { t: 'M2 · El Factor Humano', c: 'Módulo 2', d: 'Percepción visual, leyes de la Gestalt, memoria y cognición.', href: 'modulo-2.html' },
+    { t: 'Percepción visual y Gestalt', c: 'Módulo 2', d: 'Proximidad, semejanza, cierre, continuidad y figura-fondo.', href: 'modulo-2-02-percepcion.html' },
+    { t: 'Memoria humana y carga cognitiva', c: 'Módulo 2', d: 'Memoria sensorial, de trabajo (ley de Miller) y a largo plazo.', href: 'modulo-2-03-memoria.html' },
+    { t: 'M3 · Diseño Centrado en el Usuario (DCU)', c: 'Módulo 3', d: 'Norma ISO 9241-210, diseño contextual, enfoques y fases del DCU.', href: 'modulo-3.html' },
+    { t: 'Modelo de proceso MPIu+a', c: 'Módulo 3', d: 'Ingeniería de la Usabilidad y la Accesibilidad (Dr. Toni Granollers).', href: 'modulo-3-03-modelo-mpiua.html' },
+    { t: 'Modelo mental y Affordance', c: 'Módulo 3', d: 'Asequibilidad, modelos conceptuales y diseño de la interacción.', href: 'modulo-3-fase-diseno-03-modelo-mental.html' },
+    { t: 'M4 · Análisis de Requisitos', c: 'Módulo 4', d: 'Análisis etnográfico, stakeholders, perfiles de usuario, objetos y plataforma.', href: 'modulo-4.html' },
+    { t: 'M5 · Prototipado', c: 'Módulo 5', d: 'Fidelidad, dimensiones, prototipado en papel, contextual y técnicas.', href: 'modulo-5.html' },
+    { t: 'M6 · Evaluación de Usabilidad y UX', c: 'Módulo 6', d: 'Plan de evaluación, heurísticas de Nielsen, métricas SUS/SEQ/NASA-TLX.', href: 'modulo-6.html' },
+    { t: '10 Heurísticas de Jakob Nielsen y métodos', c: 'Módulo 6', d: 'Planificación, evaluación heurística, card sorting y pruebas con usuarios.', href: 'modulo-6-03-plan-metodos.html' },
+    { t: 'M7 · Accesibilidad y WCAG 2.2', c: 'Accesibilidad', d: 'Interfaces accesibles, tecnologías de apoyo, Internet inclusivo y principios POUR.', href: 'accesibilidad.html' },
+    { t: 'Explorar Conceptos (Glosario IPO)', c: 'Glosario', d: '44 conceptos clave de IPO con definiciones y enlaces directos a cada módulo.', href: 'conceptos.html' },
+    { t: 'Guía MPIu+a', c: 'Metodología', d: 'Visión completa de las fases, iteraciones y artefactos de MPIu+a.', href: 'mpiua.html' },
+    { t: 'Recursos y bibliografía', c: 'Recursos', d: 'Artículos, normas ISO/WCAG, herramientas y lecturas recomendadas.', href: 'recursos.html' },
+    { t: 'Blog IPO', c: 'Blog', d: 'Artículos de divulgación y casos prácticos sobre HCI y UX.', href: 'blog.html' },
+    { t: 'Mi progreso', c: 'Cuenta', d: 'Resumen de páginas vistas, prácticas completadas y última lección.', href: 'mi-progreso.html' }
+  ];
+
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function initSearch() {
+    var openBtn = document.getElementById('cmd-search-btn');
+    if (!openBtn) return;
+
+    if (!document.getElementById('ipo-search-css')) {
+      var st = document.createElement('style');
+      st.id = 'ipo-search-css';
+      st.textContent =
+        '.ipo-s-bd{position:fixed;inset:0;z-index:10002;background:rgba(26,27,31,.45);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:88px 16px 16px}' +
+        '.ipo-s-bd[hidden]{display:none}' +
+        '.ipo-s-box{width:100%;max-width:640px;background:#fff;color:#1a1b1f;border:1px solid #e3e2e7;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.22);overflow:hidden;font-family:Inter,system-ui,sans-serif}' +
+        '.ipo-s-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#f4f3f8;border-bottom:1px solid #e3e2e7}' +
+        '.ipo-s-head svg{width:20px;height:20px;flex:none;color:#595f6d;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+        '.ipo-s-in{width:100%;border:0;background:transparent;font:400 16px/24px Inter,system-ui,sans-serif;color:#1a1b1f;outline:none}' +
+        '.ipo-s-in::placeholder{color:#595f6d}' +
+        '.ipo-s-esc{border:0;background:#e3e2e7;color:#414753;border-radius:6px;padding:3px 7px;font:600 11px "JetBrains Mono",monospace;cursor:pointer}' +
+        '.ipo-s-list{max-height:380px;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:2px}' +
+        '.ipo-s-it{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#1a1b1f;transition:background .12s}' +
+        '.ipo-s-it:hover,.ipo-s-it.active{background:#eeedf3}' +
+        '.ipo-s-it-top{display:flex;align-items:center;justify-content:space-between;gap:12px}' +
+        '.ipo-s-it b{font-size:14px;font-weight:600;color:#1a1b1f}' +
+        '.ipo-s-it:hover b,.ipo-s-it.active b{color:#0059b5}' +
+        '.ipo-s-it em{font-style:normal;font-size:11px;font-weight:600;color:#414753;background:#e9e7ed;padding:2px 8px;border-radius:9999px;white-space:nowrap}' +
+        '.ipo-s-it p{margin:0;font-size:13px;color:#414753;line-height:1.4}' +
+        '.ipo-s-empty{padding:24px;text-align:center;font-size:14px;color:#595f6d}' +
+        '.ipo-s-foot{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#f4f3f8;border-top:1px solid #e3e2e7;font:500 12px "JetBrains Mono",monospace;color:#595f6d}' +
+        'html.dark .ipo-s-box{background:#1b1d23;color:#e6e7ec;border-color:#3a3f4a}' +
+        'html.dark .ipo-s-head,html.dark .ipo-s-foot{background:#21242b;border-color:#3a3f4a;color:#9aa1b0}' +
+        'html.dark .ipo-s-head svg{color:#9aa1b0}' +
+        'html.dark .ipo-s-in{color:#e6e7ec}html.dark .ipo-s-in::placeholder{color:#9aa1b0}' +
+        'html.dark .ipo-s-esc{background:#30343d;color:#c1c6d6}' +
+        'html.dark .ipo-s-it{color:#e6e7ec}html.dark .ipo-s-it b{color:#e6e7ec}' +
+        'html.dark .ipo-s-it:hover,html.dark .ipo-s-it.active{background:#272a32}' +
+        'html.dark .ipo-s-it:hover b,html.dark .ipo-s-it.active b{color:#8ab4ff}' +
+        'html.dark .ipo-s-it em{background:#30343d;color:#c1c6d6}html.dark .ipo-s-it p{color:#b9bfcc}';
+      document.head.appendChild(st);
+    }
+
+    var old = document.getElementById('cmd-modal-backdrop');
+    if (old) old.remove();
+
+    var bd = document.createElement('div');
+    bd.id = 'ipo-search-backdrop';
+    bd.className = 'ipo-s-bd';
+    bd.setAttribute('role', 'dialog');
+    bd.setAttribute('aria-modal', 'true');
+    bd.setAttribute('aria-label', 'Buscador rápido del curso');
+    bd.hidden = true;
+    bd.innerHTML =
+      '<div class="ipo-s-box">' +
+        '<div class="ipo-s-head">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>' +
+          '<input type="search" id="ipo-search-input" class="ipo-s-in" placeholder="Buscar módulos, conceptos, Nielsen, WCAG, MPIu+a…" autocomplete="off" aria-label="Buscar en el curso">' +
+          '<button type="button" class="ipo-s-esc" id="ipo-search-close" aria-label="Cerrar buscador">ESC</button>' +
+        '</div>' +
+        '<div class="ipo-s-list" id="ipo-search-list" role="listbox"></div>' +
+        '<div class="ipo-s-foot"><span>↑↓ Navegar · Enter Abrir</span><span>Curso IPO · UdL</span></div>' +
+      '</div>';
+    document.body.appendChild(bd);
+
+    var input = bd.querySelector('#ipo-search-input');
+    var list = bd.querySelector('#ipo-search-list');
+    var closeBtn = bd.querySelector('#ipo-search-close');
+    var activeIdx = 0;
+    var lastFocus = null;
+
+    function render(q) {
+      var nq = norm(q.trim());
+      var items = INDEX.filter(function (it) {
+        return !nq || norm(it.t).indexOf(nq) !== -1 || norm(it.c).indexOf(nq) !== -1 || norm(it.d).indexOf(nq) !== -1;
+      });
+      activeIdx = 0;
+      if (!items.length) {
+        list.innerHTML = '<div class="ipo-s-empty">No se encontraron resultados para «' + esc(q) + '». Prueba con «Gestalt», «Nielsen», «WCAG» o «MPIu+a».</div>';
+        return;
+      }
+      list.innerHTML = items.map(function (it, i) {
+        return '<a class="ipo-s-it' + (i === 0 ? ' active' : '') + '" href="' + esc(it.href) + '" role="option">' +
+          '<div class="ipo-s-it-top"><b>' + esc(it.t) + '</b><em>' + esc(it.c) + '</em></div>' +
+          '<p>' + esc(it.d) + '</p></a>';
+      }).join('');
+    }
+
+    function setActive(next) {
+      var links = list.querySelectorAll('.ipo-s-it');
+      if (!links.length) return;
+      activeIdx = (next + links.length) % links.length;
+      links.forEach(function (a, i) { a.classList.toggle('active', i === activeIdx); });
+      links[activeIdx].scrollIntoView({ block: 'nearest' });
+    }
+
+    function open() {
+      lastFocus = document.activeElement;
+      bd.hidden = false;
+      input.value = '';
+      render('');
+      input.focus();
+    }
+    function close() {
+      if (bd.hidden) return;
+      bd.hidden = true;
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    openBtn.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); open(); }, true);
+    closeBtn.addEventListener('click', close);
+    bd.addEventListener('click', function (e) { if (e.target === bd) close(); });
+    input.addEventListener('input', function () { render(input.value); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIdx + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIdx - 1); }
+      else if (e.key === 'Enter') {
+        var links = list.querySelectorAll('.ipo-s-it');
+        if (links[activeIdx]) { e.preventDefault(); location.href = links[activeIdx].getAttribute('href'); }
+      }
+    });
+    window.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (bd.hidden) open(); else close();
+      } else if (e.key === 'Escape' && !bd.hidden) {
+        e.preventDefault(); close();
+      }
+    }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSearch); else initSearch();
 })();
