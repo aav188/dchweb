@@ -1,18 +1,12 @@
 (function() {
   const practice = JSON.parse(document.getElementById('practice-data').textContent);
-  const sectionId = new URLSearchParams(location.search).get('apartado');
+  const requestedSection = new URLSearchParams(location.search).get('apartado');
   const sections = practice.sections;
-  const section = sections && Object.hasOwn(sections, sectionId) ? sections[sectionId] : null;
-
-  function activities(key) {
-    if (!sections) return practice[key];
-    if (section) return section[key];
-    return Object.values(sections).flatMap(part => part[key]);
-  }
-
-  const QUESTIONS = activities('QUESTIONS');
-  const FLASHCARDS = activities('FLASHCARDS');
-  const GAPS = activities('GAPS');
+  const sectionId = sections && Object.hasOwn(sections, requestedSection)
+    ? requestedSection
+    : Object.keys(sections || {})[0];
+  const section = sections && sections[sectionId];
+  const {QUESTIONS, FLASHCARDS, GAPS} = section || practice;
 
   if (section) {
     const heading = document.getElementById('practice-heading');
