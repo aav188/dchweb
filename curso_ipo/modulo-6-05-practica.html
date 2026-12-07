@@ -49,12 +49,12 @@
 <div class="flex items-center gap-2 flex-wrap">
 <span class="font-label-sm text-label-sm font-semibold tracking-wider uppercase text-primary">JUEGO · TODO EN UNO · MÓDULO 6 · 05 DOCUMENTAR LA EVALUACIÓN</span>
 </div>
-<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-0.5">Test, flashcards y huecos</h1>
+<h1 id="practice-heading" class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-0.5">Test, flashcards y huecos</h1>
 <p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed max-w-2xl">Test interactivo, flashcards con giro 3D y textos con huecos sobre cómo documentar la evaluación.</p>
 </div>
 </div>
 <div class="md:self-stretch flex md:flex-col justify-between items-end bg-surface-container-low p-space-sm md:p-space-md rounded-xl shrink-0 min-w-[200px] text-right">
-<span class="font-code-inline text-code-inline text-primary font-semibold">8 preg • 8 tarj • 4 text</span>
+<span id="practice-counts" class="font-code-inline text-code-inline text-primary font-semibold">10 preg • 8 tarj • 4 text</span>
 <span class="font-label-sm text-label-sm text-outline">Contenido temático completo</span>
 </div>
 </div>
@@ -63,7 +63,7 @@
 <div class="inline-flex p-1 rounded-xl bg-surface-container-high/70 gap-1" id="mode-tabs">
 <button class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-label-md text-label-md transition-all duration-150 bg-primary-container text-on-primary-container shadow-sm font-semibold" id="tab-quiz" onclick="switchMode('quiz')" type="button">
 <span class="material-symbols-outlined text-[18px]">quiz</span>
-<span>Test interactivo (8)</span>
+<span>Test interactivo (10)</span>
 </button>
 <button class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-label-md text-label-md transition-all duration-150 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest" id="tab-cards" onclick="switchMode('cards')" type="button">
 <span class="material-symbols-outlined text-[18px]">style</span>
@@ -101,148 +101,175 @@
 </div>
 <script type="application/json" id="practice-data">
 {
-  "QUESTIONS": [
-    {
-      "q": "¿Por qué hay que documentar cada evaluación?",
-      "options": [
-        "Porque los datos deben llevarse al siguiente ciclo de desarrollo: si no, la actividad no sirve de nada",
-        "Para tener más papeles",
-        "Para cumplir un trámite fiscal",
-        "Porque lo exige el navegador"
+  "sections": {
+    "documentar": {
+      "title": "Qué registrar y cómo, según ISO 13407",
+      "QUESTIONS": [
+        {
+          "q": "¿Por qué hay que documentar cada evaluación?",
+          "options": [
+            "Porque los datos deben llevarse al siguiente ciclo de desarrollo: si no, la actividad no sirve de nada",
+            "Para tener más papeles",
+            "Para cumplir un trámite fiscal",
+            "Porque lo exige el navegador"
+          ],
+          "a": 0,
+          "exp": "Es el punto más crítico del proceso."
+        },
+        {
+          "q": "¿Qué estándar se aplica para documentar la evaluación?",
+          "options": [
+            "ISO 13407",
+            "ISO 9000 de calidad de oficinas",
+            "ISO 8601 de fechas",
+            "Ninguno"
+          ],
+          "a": 0,
+          "exp": "Punto 7.5.7 y Anexo B [ISO99]."
+        },
+        {
+          "q": "El punto 7.5.7 de ISO 13407 se titula…",
+          "options": [
+            "«Reporting the results»",
+            "«Test plan»",
+            "«Hardware»",
+            "«Marketing»"
+          ],
+          "a": 0,
+          "exp": "Páginas 11-12."
+        },
+        {
+          "q": "¿Qué recoge el Anexo B de ISO 13407?",
+          "options": [
+            "Un ejemplo de estructura de un informe de evaluación de usabilidad",
+            "Una lista de proveedores",
+            "La licencia del software",
+            "Un cuestionario SUS"
+          ],
+          "a": 0,
+          "exp": "Páginas 17-19."
+        },
+        {
+          "q": "Una de las cuatro cosas que debe evidenciar la documentación es…",
+          "options": [
+            "El número adecuado de usuarios y/o implicados y su representatividad",
+            "El precio de la licencia",
+            "El nombre del servidor",
+            "La marca del ordenador"
+          ],
+          "a": 0,
+          "exp": "Y el número de objetivos centrados en el usuario evaluados."
+        },
+        {
+          "q": "La documentación para realimentar el diseño debe…",
+          "options": [
+            "Darse en el momento apropiado, basarse en fuentes adecuadas y dar realimentación en forma de decisiones",
+            "Guardarse en secreto",
+            "Esperar al año siguiente",
+            "Evitar las decisiones"
+          ],
+          "a": 0,
+          "exp": "También indicar dónde aplicar los cambios."
+        },
+        {
+          "q": "La documentación para contrastar con estándares debe…",
+          "options": [
+            "Identificar los estándares, justificar su uso y justificar cualquier desviación",
+            "Ignorar las normas",
+            "Ser breve y sin datos",
+            "Evitar a las personas competentes"
+          ],
+          "a": 0,
+          "exp": "Y mostrar que la conduce una persona competente."
+        },
+        {
+          "q": "En la documentación para objetivos centrados en las personas, se debe…",
+          "options": [
+            "Definir el contexto de uso y aportar resultados con datos estadísticos relevantes",
+            "Omitir el contexto",
+            "Describir solo el hardware",
+            "Evitar las decisiones de aceptación"
+          ],
+          "a": 0,
+          "exp": "Además de requisitos, producto probado, medidas y decisiones de aceptación o rechazo."
+        },
+        {
+          "q": "El informe dice «la tarea falló» sin indicar qué versión se probó. ¿Qué dato facilitaría repetir la evaluación?",
+          "options": [
+            "La versión evaluada y las condiciones en que se ejecutó la tarea",
+            "El color de la carpeta del informe",
+            "El nombre comercial del siguiente lanzamiento",
+            "El número de reuniones previas"
+          ],
+          "a": 0,
+          "exp": "Identificar el producto y el contexto permite interpretar el hallazgo y contrastarlo en otro ciclo."
+        },
+        {
+          "q": "¿Qué entrada de un informe ayuda más a decidir el siguiente cambio?",
+          "options": [
+            "Tres de cinco participantes abandonaron en la confirmación; se propone revisar ese paso",
+            "La interfaz admite mejoras en general",
+            "El equipo dedicó varias horas a las pruebas",
+            "La sesión terminó a tiempo"
+          ],
+          "a": 0,
+          "exp": "Relacionar la evidencia con una tarea y una decisión concreta facilita realimentar el diseño."
+        }
       ],
-      "a": 0,
-      "exp": "Es el punto más crítico del proceso."
-    },
-    {
-      "q": "¿Qué estándar se aplica para documentar la evaluación?",
-      "options": [
-        "ISO 13407",
-        "ISO 9000 de calidad de oficinas",
-        "ISO 8601 de fechas",
-        "Ninguno"
+      "FLASHCARDS": [
+        {
+          "f": "Documentar la evaluación",
+          "b": "Llevar los datos de cada evaluación al siguiente ciclo de desarrollo; si no, no sirve de nada."
+        },
+        {
+          "f": "ISO 13407 [ISO99]",
+          "b": "Punto 7.5.7 «Reporting the results» y Anexo B con un ejemplo de informe."
+        },
+        {
+          "f": "Cuatro evidencias",
+          "b": "Usuarios representativos, objetivos evaluados, conformidad del método y tratamiento de los resultados."
+        },
+        {
+          "f": "Para realimentar el diseño",
+          "b": "En el momento apropiado, con fuentes adecuadas, en forma de decisiones y diciendo dónde cambiar."
+        },
+        {
+          "f": "Para contrastar con estándares",
+          "b": "Identificar y justificar los estándares, persona competente y justificar las desviaciones."
+        },
+        {
+          "f": "Objetivos centrados en las personas",
+          "b": "Contexto de uso, requisitos, producto probado, medidas, resultados estadísticos y decisión."
+        },
+        {
+          "f": "Responsable y jefe",
+          "b": "El responsable documenta; el jefe de proyecto distribuye los resultados."
+        },
+        {
+          "f": "Recomendado",
+          "b": "Usability Test Plan Template (HTML), de Stefan Negru."
+        }
       ],
-      "a": 0,
-      "exp": "Punto 7.5.7 y Anexo B [ISO99]."
-    },
-    {
-      "q": "El punto 7.5.7 de ISO 13407 se titula…",
-      "options": [
-        "«Reporting the results»",
-        "«Test plan»",
-        "«Hardware»",
-        "«Marketing»"
-      ],
-      "a": 0,
-      "exp": "Páginas 11-12."
-    },
-    {
-      "q": "¿Qué recoge el Anexo B de ISO 13407?",
-      "options": [
-        "Un ejemplo de estructura de un informe de evaluación de usabilidad",
-        "Una lista de proveedores",
-        "La licencia del software",
-        "Un cuestionario SUS"
-      ],
-      "a": 0,
-      "exp": "Páginas 17-19."
-    },
-    {
-      "q": "Una de las cuatro cosas que debe evidenciar la documentación es…",
-      "options": [
-        "El número adecuado de usuarios y/o implicados y su representatividad",
-        "El precio de la licencia",
-        "El nombre del servidor",
-        "La marca del ordenador"
-      ],
-      "a": 0,
-      "exp": "Y el número de objetivos centrados en el usuario evaluados."
-    },
-    {
-      "q": "La documentación para realimentar el diseño debe…",
-      "options": [
-        "Darse en el momento apropiado, basarse en fuentes adecuadas y dar realimentación en forma de decisiones",
-        "Guardarse en secreto",
-        "Esperar al año siguiente",
-        "Evitar las decisiones"
-      ],
-      "a": 0,
-      "exp": "También indicar dónde aplicar los cambios."
-    },
-    {
-      "q": "La documentación para contrastar con estándares debe…",
-      "options": [
-        "Identificar los estándares, justificar su uso y justificar cualquier desviación",
-        "Ignorar las normas",
-        "Ser breve y sin datos",
-        "Evitar a las personas competentes"
-      ],
-      "a": 0,
-      "exp": "Y mostrar que la conduce una persona competente."
-    },
-    {
-      "q": "En la documentación para objetivos centrados en las personas, se debe…",
-      "options": [
-        "Definir el contexto de uso y aportar resultados con datos estadísticos relevantes",
-        "Omitir el contexto",
-        "Describir solo el hardware",
-        "Evitar las decisiones de aceptación"
-      ],
-      "a": 0,
-      "exp": "Además de requisitos, producto probado, medidas y decisiones de aceptación o rechazo."
+      "GAPS": [
+        {
+          "title": "Estándar",
+          "text": "La documentación se basa en el estándar ISO [13407]."
+        },
+        {
+          "title": "Ciclo",
+          "text": "Los datos de la evaluación deben llevarse al [siguiente] ciclo de desarrollo."
+        },
+        {
+          "title": "Estándares",
+          "text": "Al contrastar con estándares hay que justificar cualquier [desviación]."
+        },
+        {
+          "title": "Personas",
+          "text": "Para objetivos centrados en las personas hay que definir el [contexto] de uso y aportar datos [estadísticos]."
+        }
+      ]
     }
-  ],
-  "FLASHCARDS": [
-    {
-      "f": "Documentar la evaluación",
-      "b": "Llevar los datos de cada evaluación al siguiente ciclo de desarrollo; si no, no sirve de nada."
-    },
-    {
-      "f": "ISO 13407 [ISO99]",
-      "b": "Punto 7.5.7 «Reporting the results» y Anexo B con un ejemplo de informe."
-    },
-    {
-      "f": "Cuatro evidencias",
-      "b": "Usuarios representativos, objetivos evaluados, conformidad del método y tratamiento de los resultados."
-    },
-    {
-      "f": "Para realimentar el diseño",
-      "b": "En el momento apropiado, con fuentes adecuadas, en forma de decisiones y diciendo dónde cambiar."
-    },
-    {
-      "f": "Para contrastar con estándares",
-      "b": "Identificar y justificar los estándares, persona competente y justificar las desviaciones."
-    },
-    {
-      "f": "Objetivos centrados en las personas",
-      "b": "Contexto de uso, requisitos, producto probado, medidas, resultados estadísticos y decisión."
-    },
-    {
-      "f": "Responsable y jefe",
-      "b": "El responsable documenta; el jefe de proyecto distribuye los resultados."
-    },
-    {
-      "f": "Recomendado",
-      "b": "Usability Test Plan Template (HTML), de Stefan Negru."
-    }
-  ],
-  "GAPS": [
-    {
-      "title": "Estándar",
-      "text": "La documentación se basa en el estándar ISO [13407]."
-    },
-    {
-      "title": "Ciclo",
-      "text": "Los datos de la evaluación deben llevarse al [siguiente] ciclo de desarrollo."
-    },
-    {
-      "title": "Estándares",
-      "text": "Al contrastar con estándares hay que justificar cualquier [desviación]."
-    },
-    {
-      "title": "Personas",
-      "text": "Para objetivos centrados en las personas hay que definir el [contexto] de uso y aportar datos [estadísticos]."
-    }
-  ]
+  }
 }
 </script>
 <script src="practica.js"></script></main><footer class="w-full bg-surface-container-low text-on-surface-variant mt-space-xl shadow-[0_-1px_12px_rgba(0,0,0,0.02)]"><div class="max-w-7xl mx-auto px-margin-sm lg:px-margin py-space-xl"><div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start pb-space-lg"><div class="lg:col-span-7 flex flex-col gap-space-xs"><div class="flex items-center gap-space-sm"><div class="w-2 h-2 rounded-full bg-primary-container"></div><span class="font-headline-sm text-headline-sm text-on-surface">Plataforma Educativa de Interacción Persona-Ordenador</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl leading-relaxed">Universitat de Lleida (UdL) · Cátedra de Usabilidad y Accesibilidad<br/>Dirección docente e investigadora: <span class="text-on-surface font-medium">Dr. Toni Granollers</span> · Departament d'Informàtica i Enginyeria Industrial.</p></div><div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-2"><div class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm shadow-sm">UdL</div><div class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm shadow-sm">GRIHO</div><div class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm shadow-sm">AIPO</div><div class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm shadow-sm">ACM SIGCHI</div></div></div><div class="pt-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm text-center md:text-left font-label-sm text-label-sm text-outline"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">verified_user</span><span>Conformidad de Accesibilidad WCAG 2.2 Nivel AA</span></div><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">apps</span><span>Material docente bajo Licencia Creative Commons CC BY-NC 4.0 Internacional</span></div></div></div></footer><a href="modulo-6-05-documentar.html" style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#0059b5;color:#fff;padding:10px 16px;border-radius:9999px;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Volver a la lección</a><script src="persist.js?v=6" defer></script></body></html>
