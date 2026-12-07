@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var MODS = [
-    { name: 'M1 · Fundamentos', hub: 'pilares.html', test: function (p) { return p === 'pilares.html' || /^(usabilidad|ux)/.test(p); } },
+    { name: 'M1 · Fundamentos', hub: 'pilares.html', test: function (p) { return /^(pilares|usabilidad|ux)/.test(p); } },
     { name: 'M2 · Factor humano', hub: 'modulo-2.html', test: function (p) { return /^modulo-2[.-]/.test(p); } },
     { name: 'M3 · Diseño centrado en el usuario', hub: 'modulo-3.html', test: function (p) { return /^modulo-3[.-]/.test(p); } },
     { name: 'M4 · Análisis de requisitos', hub: 'modulo-4.html', test: function (p) { return /^modulo-4[.-]/.test(p); } },
