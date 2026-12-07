@@ -1,5 +1,36 @@
 (function() {
-  const {QUESTIONS, FLASHCARDS, GAPS} = JSON.parse(document.getElementById("practice-data").textContent);
+  const practice = JSON.parse(document.getElementById('practice-data').textContent);
+  const sectionId = new URLSearchParams(location.search).get('apartado');
+  const sections = practice.sections;
+  const section = sections && Object.hasOwn(sections, sectionId) ? sections[sectionId] : null;
+
+  function activities(key) {
+    if (!sections) return practice[key];
+    if (section) return section[key];
+    return Object.values(sections).flatMap(part => part[key]);
+  }
+
+  const QUESTIONS = activities('QUESTIONS');
+  const FLASHCARDS = activities('FLASHCARDS');
+  const GAPS = activities('GAPS');
+
+  if (section) {
+    const heading = document.getElementById('practice-heading');
+    heading.textContent = section.title;
+    document.title = section.title + ' · Práctica | Curso IPO';
+    heading.nextElementSibling.textContent = 'Test, flashcards y huecos de este apartado.';
+    document.getElementById('practice-counts').textContent =
+      QUESTIONS.length + ' preg • ' + FLASHCARDS.length + ' tarj • ' + GAPS.length + ' text';
+
+    for (const [mode, items] of [['quiz', QUESTIONS], ['cards', FLASHCARDS], ['gaps', GAPS]]) {
+      const label = document.querySelector('#tab-' + mode + ' span:last-child');
+      label.textContent = label.textContent.replace(/\(\d+\)/, '(' + items.length + ')');
+    }
+    const lesson = document.querySelector('main a[href]').getAttribute('href');
+    for (const link of document.querySelectorAll('a[href]')) {
+      if (link.getAttribute('href') === lesson) link.hash = sectionId;
+    }
+  }
 
   let currentMode = 'quiz';
   let activeKeyHandler = null;
