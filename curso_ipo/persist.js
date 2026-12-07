@@ -1,8 +1,108 @@
+/* Sesión simulada (prototipo sin backend): usuario activo y progreso POR USUARIO.
+   - ipo_session  → usuario activo {uid, name, email, guest, since}
+   - ipo_users    → cuentas que han iniciado sesión en este navegador
+   - ipo_u:<uid>:<clave> → espacio de claves de cada usuario (copia de sus claves ipo_*)
+   Las claves "vivas" (ipo_visited, ipo_last_page, ipo_modules_completed...) contienen siempre los datos del
+   usuario activo, así los scripts propios de cada página siguen funcionando igual. Al cambiar de usuario se
+   guardan en el espacio del usuario saliente y se cargan las del entrante. Cualquier clave nueva ipo_*
+   (p. ej. resultados de tests) pasa a ser por usuario automáticamente, salvo las globales de GLOBAL. */
+(function () {
+  var K_SESSION = 'ipo_session', K_USERS = 'ipo_users', NS = 'ipo_u:', GUEST = 'invitado';
+  var GLOBAL = { ipo_theme: 1, ipo_session: 1, ipo_users: 1, ipo_scroll: 1, ipo_page_titles: 1 };
+  function ls() { try { return window.localStorage; } catch (e) { return null; } }
+  function rj(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function wj(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function parse(v, d) { try { return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function isUserKey(k) { return !!k && k.indexOf('ipo_') === 0 && k.indexOf(NS) !== 0 && !GLOBAL[k]; }
+  function liveKeys() { var s = ls(), o = []; if (!s) return o; for (var i = 0; i < s.length; i++) { var k = s.key(i); if (isUserKey(k)) o.push(k); } return o; }
+  function nsKeys(uid) { var s = ls(), o = [], p = NS + uid + ':'; if (!s) return o; for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k && k.indexOf(p) === 0) o.push(k.slice(p.length)); } return o; }
+  function nsGet(uid, k) { try { return localStorage.getItem(NS + uid + ':' + k); } catch (e) { return null; } }
+  function nsSet(uid, k, v) { try { if (v == null) localStorage.removeItem(NS + uid + ':' + k); else localStorage.setItem(NS + uid + ':' + k, v); } catch (e) {} }
+
+  // claves vivas → espacio del usuario (refleja también los borrados, p. ej. «Reiniciar progreso»)
+  function save(uid) {
+    if (!ls()) return;
+    var live = liveKeys();
+    nsKeys(uid).forEach(function (k) { if (live.indexOf(k) === -1) nsSet(uid, k, null); });
+    live.forEach(function (k) { nsSet(uid, k, localStorage.getItem(k)); });
+  }
+  // espacio del usuario → claves vivas
+  function load(uid) {
+    if (!ls()) return;
+    liveKeys().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    nsKeys(uid).forEach(function (k) { try { localStorage.setItem(k, nsGet(uid, k)); } catch (e) {} });
+  }
+  function clearNs(uid) { nsKeys(uid).forEach(function (k) { nsSet(uid, k, null); }); }
+
+  // añade el progreso de un usuario al de otro (unión de páginas y módulos; el resto de claves, solo si faltan)
+  function merge(from, to) {
+    var vf = parse(nsGet(from, 'ipo_visited'), {}), vt = parse(nsGet(to, 'ipo_visited'), {});
+    Object.keys(vf).forEach(function (p) { vt[p] = Math.max(vt[p] || 0, vf[p] || 0); });
+    nsSet(to, 'ipo_visited', JSON.stringify(vt));
+    var mf = parse(nsGet(from, 'ipo_modules_completed'), []), mt = parse(nsGet(to, 'ipo_modules_completed'), []);
+    mf.forEach(function (m) { if (mt.indexOf(m) === -1) mt.push(m); });
+    if (mt.length) nsSet(to, 'ipo_modules_completed', JSON.stringify(mt));
+    var lf = parse(nsGet(from, 'ipo_last_page'), null), lt = parse(nsGet(to, 'ipo_last_page'), null);
+    if (lf && (!lt || (vf[lf] || 0) > (vt[lt] || 0))) nsSet(to, 'ipo_last_page', JSON.stringify(lf));
+    nsKeys(from).forEach(function (k) {
+      if (['ipo_visited', 'ipo_modules_completed', 'ipo_last_page', 'ipo_user_progress'].indexOf(k) === -1 && nsGet(to, k) == null) nsSet(to, k, nsGet(from, k));
+    });
+  }
+
+  function guestSession() { return { uid: GUEST, name: 'Invitado', guest: true, since: Date.now() }; }
+  function session() { return rj(K_SESSION, null) || guestSession(); }
+  function initials(name) {
+    var p = String(name || '').trim().split(/\s+/).filter(Boolean);
+    return ((p[0] || '?').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase();
+  }
+  // progreso guardado de un usuario, sin cargarlo
+  function stats(uid) {
+    var v = parse(nsGet(uid, 'ipo_visited'), {}), pages = window.IPO_PAGES || [];
+    var n = pages.length ? pages.filter(function (p) { return v[p]; }).length : Object.keys(v).length;
+    var mods = parse(nsGet(uid, 'ipo_modules_completed'), []);
+    return { pages: n, total: pages.length, percent: pages.length ? Math.round(n / pages.length * 100) : 0, modules: mods.length, empty: !n && !mods.length };
+  }
+  function toast(msg) { try { sessionStorage.setItem('ipo_toast', msg); } catch (e) {} }
+
+  // 1.ª vez con la sesión simulada: el progreso anónimo que ya hubiera pasa a ser el del invitado
+  if (!rj(K_SESSION, null)) { wj(K_SESSION, guestSession()); save(GUEST); }
+
+  window.IPO = {
+    GUEST: GUEST,
+    session: session,
+    isGuest: function () { return !!session().guest; },
+    initials: initials,
+    users: function () { return rj(K_USERS, {}); },
+    stats: stats,
+    save: function () { save(session().uid); },
+    // cambia a la cuenta acct = {uid, name, email}; importGuest: añade a la cuenta el progreso de invitado
+    login: function (acct, importGuest) {
+      var cur = session(); save(cur.uid);
+      if (importGuest && acct.uid !== GUEST) { merge(GUEST, acct.uid); clearNs(GUEST); }
+      load(acct.uid);
+      var users = rj(K_USERS, {}); users[acct.uid] = { name: acct.name, email: acct.email, last: Date.now() }; wj(K_USERS, users);
+      wj(K_SESSION, { uid: acct.uid, name: acct.name, email: acct.email, guest: false, since: Date.now() });
+      toast(importGuest ? 'Sesión iniciada. Hemos añadido a tu cuenta el progreso que tenías como invitado.' : 'Sesión iniciada como ' + acct.name + '.');
+    },
+    logout: function () {
+      var cur = session(); save(cur.uid);
+      load(GUEST);
+      wj(K_SESSION, guestSession());
+      toast('Has cerrado sesión. Tu progreso queda guardado en tu cuenta.');
+      try { sessionStorage.removeItem('ipo_guest_notice_closed'); } catch (e) {}
+    }
+  };
+  // al salir de la página, las claves vivas se copian al espacio del usuario (recoge lo que cambien los scripts de cada página)
+  window.addEventListener('pagehide', function () { window.IPO.save(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') window.IPO.save(); });
+})();
+
 /* Persistencia del curso IPO (localStorage): páginas visitadas, progreso global,
    y última página. Compartido por todas las pantallas. */
 (function () {
   var PAGES = ["accesibilidad-01-interfaces.html", "accesibilidad-01-practica.html", "accesibilidad-02-necesidad-general.html", "accesibilidad-02-practica.html", "accesibilidad-03-internet.html", "accesibilidad-03-practica.html", "accesibilidad-04-motivos.html", "accesibilidad-04-practica.html", "accesibilidad.html", "modulo-2-01-practica.html", "modulo-2-02-percepcion.html", "modulo-2-02-practica.html", "modulo-2-03-memoria.html", "modulo-2-03-practica.html", "modulo-2.html", "modulo-3-02-1-normativa.html", "modulo-3-02-1-practica.html", "modulo-3-02-2-contextual.html", "modulo-3-02-2-practica.html", "modulo-3-02-3-enfoques.html", "modulo-3-02-3-practica.html", "modulo-3-02-teoria.html", "modulo-3-03-modelo-mpiua.html", "modulo-3-fase-diseno-01-objetivos.html", "modulo-3-fase-diseno-01-practica.html", "modulo-3-fase-diseno-02-factores-humanos.html", "modulo-3-fase-diseno-02-practica.html", "modulo-3-fase-diseno-03-modelo-mental.html", "modulo-3-fase-diseno-03-practica.html", "modulo-3-fase-diseno.html", "modulo-3-fase-implementacion.html", "modulo-3-fase-lanzamiento.html", "modulo-3.html", "pilares.html", "usabilidad-01-definicion.html", "usabilidad-01-practica.html", "usabilidad-02-importancia.html", "usabilidad-02-practica.html", "usabilidad-03-beneficios.html", "usabilidad-03-practica.html", "usabilidad-04-atributos.html", "usabilidad-04-practica.html", "usabilidad-05-calidad-software.html", "usabilidad-05-practica.html", "usabilidad-06-practica.html", "usabilidad-06-usabilidad-web.html", "usabilidad.html", "ux-practica.html", "ux.html", "modulo-4-01-introduccion-etnografico.html", "modulo-4-01-practica.html", "modulo-4-02-stakeholders-usuarios.html", "modulo-4-02-practica.html", "modulo-4-03-objetos-objetivos.html", "modulo-4-03-practica.html", "modulo-4-04-plataforma-reflexion.html", "modulo-4-04-practica.html", "modulo-4.html", "modulo-5-01-introduccion-prototipo.html", "modulo-5-01-practica.html", "modulo-5-02-fidelidad-dimensiones.html", "modulo-5-02-practica.html", "modulo-5-03-contextual-tecnicas.html", "modulo-5-03-practica.html", "modulo-5-04-alternativas.html", "modulo-5-04-practica.html", "modulo-5.html", "modulo-6-01-introduccion-objetivos.html", "modulo-6-01-practica.html", "modulo-6-02-lugar-clasificacion.html", "modulo-6-02-practica.html", "modulo-6-03-plan-metodos.html", "modulo-6-03-practica.html", "modulo-6-04-metricas-accesibilidad.html", "modulo-6-04-practica.html", "modulo-6-05-documentar.html", "modulo-6-05-practica.html", "modulo-6.html"];           // páginas que cuentan para el progreso (sin la home)
   var K_VISITED = 'ipo_visited', K_LAST = 'ipo_last_page', K_SCROLL = 'ipo_scroll', K_PROG = 'ipo_user_progress';
+  window.IPO_PAGES = PAGES;
 
   function read(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -34,9 +134,15 @@
 
   // 1) registrar visita (la home no cuenta como lección, pero sí como "última")
   var visited = read(K_VISITED, {});
-  if (PAGES.indexOf(page) !== -1) { visited[page] = Date.now(); write(K_VISITED, visited); }
-  if (page !== 'index.html') write(K_LAST, page);
+  if (PAGES.indexOf(page) !== -1) {
+    visited[page] = Date.now(); write(K_VISITED, visited);
+    // título legible de la página (para «Mi progreso»): el primer <h1>
+    var h1 = document.querySelector('main h1, h1'), titles = read('ipo_page_titles', {});
+    if (h1 && h1.textContent.trim()) { titles[page] = h1.textContent.replace(/\s+/g, ' ').trim().slice(0, 90); write('ipo_page_titles', titles); }
+  }
+  if (PAGES.indexOf(page) !== -1) write(K_LAST, page);   // login y «Mi progreso» no cuentan como última página
   paintProgress();
+  if (window.IPO) window.IPO.save();
 
   // 2) el scroll NO se guarda: cada página se abre siempre arriba del todo
   try { localStorage.removeItem(K_SCROLL); } catch (e) {}          // borra posiciones guardadas antes
@@ -68,6 +174,7 @@
     if (reset) reset.addEventListener('click', function () {
       [K_VISITED, K_LAST, K_SCROLL].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
       visited = {}; paintProgress();
+      if (window.IPO) window.IPO.save();
       var c = document.querySelector('a[href][style*="Continuar"]'); if (c) c.remove();
       if (b && b.parentNode) b.remove();
     });
@@ -98,7 +205,7 @@
         '.ipo-top .ipo-nav.ipo-open .ipo-menu{display:block;position:static;width:auto;border:0;box-shadow:none;padding:0 0 0 12px}' +
         '.ipo-top .ipo-nav.ipo-open .ipo-ml{max-height:none;overflow:visible}' +
       '}' +
-      '@media(max-width:520px){.ipo-top{gap:8px}.ipo-top .ipo-right{gap:8px}.ipo-top .ipo-av{display:none}}' +
+      '@media(max-width:520px){.ipo-top{gap:8px}.ipo-top .ipo-right{gap:8px}.ipo-top .ipo-av:not(.ipo-av-btn){display:none}}' +
       '@media(max-width:420px){.ipo-top .ipo-bt{display:none}.ipo-top .ipo-brand{gap:0}}';
     document.head.appendChild(css);
 
@@ -176,16 +283,218 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
 })();
 
-/* Barra de unidades del módulo (desplazable): deja visible la unidad activa. */
+/* Barra de tarjetas de unidad (nav.ipo-units, igual en todos los módulos):
+   - centra la unidad actual (aria-current="page") sin mover la página en vertical;
+   - flechas anterior/siguiente: solo se muestran si hay más tarjetas de las que caben;
+     se marcan aria-disabled al llegar a un extremo (no pierden el foco);
+   - teclado: ←/→/Inicio/Fin mueven el foco entre tarjetas; el navegador desplaza la fila al enfocar;
+   - degradado en el borde que tiene más tarjetas ocultas. */
 (function () {
-  function go() {
-    var r = document.querySelector('[aria-label^="Unidades del módulo"][role="region"]');
-    var a = r && r.querySelector('[aria-current="page"]');
-    if (a) r.scrollLeft = Math.max(0, a.offsetLeft - r.offsetLeft - 8);
+  var reduce = false;
+  try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  function setup(nav) {
+    if (nav.getAttribute('data-ipo-ready')) return;
+    nav.setAttribute('data-ipo-ready', '1');
+    var track = nav.querySelector('.ipo-units-track');
+    if (!track) return;
+    var ctrl = nav.querySelector('.ipo-units-ctrl');
+    var prev = nav.querySelector('.ipo-units-btn[data-dir="-1"]');
+    var next = nav.querySelector('.ipo-units-btn[data-dir="1"]');
+    var links = [].slice.call(track.querySelectorAll('a[href]'));
+
+    function update() {
+      var max = track.scrollWidth - track.clientWidth;
+      var ovf = max > 2;
+      var l = ovf && track.scrollLeft > 2, r = ovf && track.scrollLeft < max - 2;
+      if (ctrl) ctrl.hidden = !ovf;
+      nav.classList.toggle('ipo-can-l', l);
+      nav.classList.toggle('ipo-can-r', r);
+      if (prev) prev.setAttribute('aria-disabled', l ? 'false' : 'true');
+      if (next) next.setAttribute('aria-disabled', r ? 'false' : 'true');
+    }
+    function center() {
+      var cur = track.querySelector('[aria-current="page"]');
+      if (cur) {
+        var item = cur.closest('li') || cur;
+        var prevBehavior = track.style.scrollBehavior;
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft = Math.max(0, item.offsetLeft - (track.clientWidth - item.offsetWidth) / 2);
+        track.style.scrollBehavior = prevBehavior;
+      }
+      update();
+    }
+    [prev, next].forEach(function (b) {
+      if (!b) return;
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-disabled') === 'true') return;
+        var dir = +b.getAttribute('data-dir');
+        track.scrollBy({ left: dir * Math.max(track.clientWidth * 0.8, 200), behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    track.addEventListener('keydown', function (e) {
+      var i = links.indexOf(document.activeElement);
+      if (i === -1) return;
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? links.length - 1 : null;
+      if (j === null) return;
+      e.preventDefault();
+      links[Math.max(0, Math.min(links.length - 1, j))].focus();
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    center();
+    window.addEventListener('load', center);
   }
+
+  function go() { [].forEach.call(document.querySelectorAll('nav.ipo-units'), setup); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
-  window.addEventListener('load', go);
 })();
 
 /* Barra de desplazamiento horizontal visible en las tarjetas de unidades */
 (function(){try{var st=document.createElement('style');st.textContent='.ipo-hscroll{scrollbar-width:thin;scrollbar-color:#0071e3 rgba(128,128,128,.25)}.ipo-hscroll::-webkit-scrollbar{height:10px}.ipo-hscroll::-webkit-scrollbar-track{background:rgba(128,128,128,.25);border-radius:6px}.ipo-hscroll::-webkit-scrollbar-thumb{background:#0071e3;border-radius:6px}';document.head.appendChild(st);}catch(e){}})();
+
+/* Cuenta en la cabecera (sustituye el avatar estático .ipo-av), aviso del modo invitado y avisos breves.
+   - Con sesión: botón con iniciales → menú con nombre, «Mi progreso» y «Cerrar sesión».
+   - Invitado: botón «Iniciar sesión» y un aviso descartable de que el progreso solo se guarda en este navegador. */
+(function () {
+  if (!window.IPO) return;
+  var page = (location.pathname.split('/').pop() || 'index.html');
+  var ICON_LOGIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"></path><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path></svg>';
+  var ICON_CHART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>';
+  var ICON_OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>';
+  var ICON_INFO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>';
+  var ICON_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function loginHref() { return 'login.html' + (page !== 'login.html' ? '?next=' + encodeURIComponent(page + (location.hash || '')) : ''); }
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function css() {
+    if (document.getElementById('ipo-acct-css')) return;
+    var st = document.createElement('style');
+    st.id = 'ipo-acct-css';
+    st.textContent =
+      '.ipo-acct{position:relative;display:flex;align-items:center;flex:none}' +
+      '.ipo-top .ipo-av-btn{border:0;padding:0;cursor:pointer;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#fff;transition:box-shadow .15s}' +
+      '.ipo-top .ipo-av-btn:hover,.ipo-top .ipo-av-btn[aria-expanded="true"]{box-shadow:0 0 0 3px rgba(0,89,181,.25)}' +
+      '.ipo-top a.ipo-login{display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:9999px;background:#0059b5;color:#fff;font:600 13px Inter,system-ui,sans-serif;white-space:nowrap}' +
+      '.ipo-top a.ipo-login:hover{background:#00458f}' +
+      '.ipo-top .ipo-login svg{width:16px;height:16px}' +
+      '.ipo-acct-menu{position:absolute;right:0;top:calc(100% + 10px);width:288px;background:#fff;border:1px solid #e3e2e7;border-radius:16px;box-shadow:0 12px 32px -4px rgba(0,0,0,.18);padding:8px;z-index:300;font-family:Inter,system-ui,sans-serif;text-align:left}' +
+      '.ipo-acct-menu[hidden]{display:none}' +
+      '.ipo-acct-h{display:flex;align-items:center;gap:12px;padding:8px 8px 12px;margin-bottom:6px;border-bottom:1px solid #e9e7ed}' +
+      '.ipo-acct-h .ipo-av{width:40px;height:40px;flex:none;font:700 15px/1 Inter,system-ui,sans-serif}' +
+      '.ipo-acct-h b{display:block;font-size:15px;font-weight:600;color:#1a1b1f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '.ipo-acct-h small{display:block;font-size:12px;color:#5c6270;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}' +
+      '.ipo-acct-h>div{min-width:0}' +
+      '.ipo-top .ipo-acct-it{display:flex;align-items:center;gap:10px;width:100%;padding:10px 8px;border:0;border-radius:10px;background:none;font:500 14px Inter,system-ui,sans-serif;color:#1a1b1f;cursor:pointer;text-align:left}' +
+      '.ipo-top .ipo-acct-it:hover,.ipo-top .ipo-acct-it:focus-visible{background:#eeedf3}' +
+      '.ipo-acct-it em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#0059b5;background:#d7e2ff;padding:2px 8px;border-radius:9999px}' +
+      '.ipo-top .ipo-acct-it.out{color:#ba1a1a}' +
+      '.ipo-acct-note{margin:6px 8px 4px;padding-top:8px;border-top:1px solid #e9e7ed;font-size:11px;line-height:1.4;color:#717785}' +
+      '.ipo-guest{position:fixed;right:16px;bottom:16px;z-index:9998;width:min(380px,calc(100vw - 32px));box-sizing:border-box;background:#fff;color:#1a1b1f;border:1px solid #e3e2e7;border-left:4px solid #0059b5;border-radius:14px;box-shadow:0 12px 32px -6px rgba(0,0,0,.22);padding:14px 40px 14px 14px;font:400 14px/1.45 Inter,system-ui,sans-serif;display:flex;gap:10px}' +
+      '.ipo-guest svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+      '.ipo-guest>svg{width:20px;height:20px;flex:none;margin-top:1px;color:#0059b5}' +
+      '.ipo-guest h2{margin:0 0 2px;font-size:14px;font-weight:700;line-height:1.3}' +
+      '.ipo-guest p{margin:0;color:#414753;font-size:13px}' +
+      '.ipo-guest-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}' +
+      '.ipo-guest-a a,.ipo-guest-a button{font:600 13px Inter,system-ui,sans-serif;border-radius:9999px;padding:7px 14px;cursor:pointer;text-decoration:none;border:1px solid transparent}' +
+      '.ipo-guest-a a{background:#0059b5;color:#fff}.ipo-guest-a a:hover{background:#00458f}' +
+      '.ipo-guest-a button{background:transparent;color:#0059b5;border-color:#c1c6d6}.ipo-guest-a button:hover{background:#f4f3f8}' +
+      '.ipo-guest-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:8px;background:none;color:#5c6270;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}' +
+      '.ipo-guest-x:hover{background:#f4f3f8}' +
+      '.ipo-guest-x svg{width:16px;height:16px}' +
+      '.ipo-toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:10001;background:#1a1b1f;color:#fff;padding:10px 18px;border-radius:9999px;font:500 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center;transition:opacity .3s}' +
+      '@media(max-width:640px){.ipo-guest{bottom:72px}}' +
+      '@media(max-width:520px){.ipo-top .ipo-login span{display:none}.ipo-top a.ipo-login{width:32px;padding:0;justify-content:center}}' +
+      'html.dark .ipo-acct-menu{background:#1b1d23;border-color:#3a3f4a;box-shadow:0 12px 32px -4px rgba(0,0,0,.6)}' +
+      'html.dark .ipo-acct-h,html.dark .ipo-acct-note{border-color:#3a3f4a}' +
+      'html.dark .ipo-acct-h b,html.dark .ipo-top .ipo-acct-it{color:#e6e7ec}' +
+      'html.dark .ipo-acct-h small,html.dark .ipo-acct-note{color:#9aa1b0}' +
+      'html.dark .ipo-top .ipo-acct-it:hover,html.dark .ipo-top .ipo-acct-it:focus-visible{background:#272a32}' +
+      'html.dark .ipo-acct-it em{background:#142143;color:#8ab4ff}' +
+      'html.dark .ipo-top .ipo-acct-it.out{color:#ffb4ab}' +
+      'html.dark .ipo-top .ipo-av,html.dark .ipo-top a.ipo-login,html.dark .ipo-guest-a a{background:#8ab4ff;color:#00224d}' +
+      'html.dark .ipo-guest{background:#1b1d23;color:#e6e7ec;border-color:#3a3f4a;border-left-color:#8ab4ff}' +
+      'html.dark .ipo-guest>svg{color:#8ab4ff}html.dark .ipo-guest p{color:#b9bfcc}' +
+      'html.dark .ipo-guest-a button{color:#8ab4ff;border-color:#424757}html.dark .ipo-guest-a button:hover,html.dark .ipo-guest-x:hover{background:#272a32}' +
+      'html.dark .ipo-guest-x{color:#b9bfcc}' +
+      'html.dark .ipo-toast{background:#e6e7ec;color:#1a1b1f}';
+    document.head.appendChild(st);
+  }
+
+  function header() {
+    var av = document.querySelector('.ipo-top .ipo-av');
+    if (!av || av.closest('.ipo-acct')) return;
+    var s = window.IPO.session();
+    var wrap = document.createElement('div');
+    wrap.className = 'ipo-acct';
+    if (s.guest) {
+      wrap.innerHTML = '<a class="ipo-login" href="' + esc(loginHref()) + '" title="Estás como invitado: inicia sesión para guardar tu progreso">' + ICON_LOGIN + '<span>Iniciar sesión</span></a>';
+      av.parentNode.replaceChild(wrap, av);
+      var prog = document.querySelector('.ipo-top .ipo-prog');
+      if (prog) prog.title = 'Modo invitado: el progreso se guarda solo en este navegador';
+      return;
+    }
+    var ini = window.IPO.initials(s.name), pct = (document.getElementById('global-progress-value') || {}).textContent || '';
+    wrap.innerHTML =
+      '<button type="button" class="ipo-av ipo-av-btn" id="ipo-acct-btn" aria-haspopup="true" aria-expanded="false" aria-controls="ipo-acct-menu" aria-label="Cuenta de ' + esc(s.name) + '" title="' + esc(s.name) + '">' + esc(ini) + '</button>' +
+      '<div class="ipo-acct-menu" id="ipo-acct-menu" hidden>' +
+        '<div class="ipo-acct-h"><span class="ipo-av" aria-hidden="true">' + esc(ini) + '</span><div><b>' + esc(s.name) + '</b><small>' + esc(s.email || '') + '</small></div></div>' +
+        '<a class="ipo-acct-it" href="mi-progreso.html">' + ICON_CHART + 'Mi progreso' + (pct ? '<em>' + esc(pct) + '</em>' : '') + '</a>' +
+        '<button type="button" class="ipo-acct-it out" id="ipo-logout">' + ICON_OUT + 'Cerrar sesión</button>' +
+        '<p class="ipo-acct-note">Prototipo: la sesión se simula en este navegador.</p>' +
+      '</div>';
+    av.parentNode.replaceChild(wrap, av);
+    var btn = wrap.querySelector('#ipo-acct-btn'), menu = wrap.querySelector('#ipo-acct-menu');
+    function items() { return Array.prototype.slice.call(menu.querySelectorAll('.ipo-acct-it')); }
+    function set(open, focusFirst) {
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && focusFirst) items()[0].focus();
+    }
+    // abierto con teclado (Enter/Espacio → detail 0): el foco pasa a la primera opción
+    btn.addEventListener('click', function (e) { set(menu.hidden, e.detail === 0); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); set(true, true); } });
+    menu.addEventListener('keydown', function (e) {
+      var it = items(), i = it.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); it[(i + 1) % it.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); it[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); it[it.length - 1].focus(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !wrap.contains(e.target)) set(false); });
+    wrap.addEventListener('focusout', function (e) { if (!menu.hidden && e.relatedTarget && !wrap.contains(e.relatedTarget)) set(false); });
+    wrap.querySelector('#ipo-logout').addEventListener('click', function () { window.IPO.logout(); location.reload(); });
+  }
+
+  function guestNotice() {
+    if (!window.IPO.isGuest() || page === 'login.html' || document.getElementById('lg-form') || ss('ipo_guest_notice_closed')) return;
+    var box = document.createElement('section');
+    box.className = 'ipo-guest';
+    box.setAttribute('aria-labelledby', 'ipo-guest-t');
+    box.innerHTML = ICON_INFO +
+      '<div><h2 id="ipo-guest-t">Estás navegando como invitado</h2>' +
+      '<p>Puedes ver todo el curso, pero tu progreso solo se guarda en este navegador y podría perderse. Inicia sesión para guardarlo junto con los resultados de tus tests.</p>' +
+      '<div class="ipo-guest-a"><a href="' + esc(loginHref()) + '">Iniciar sesión</a><button type="button" data-close>Seguir como invitado</button></div></div>' +
+      '<button type="button" class="ipo-guest-x" aria-label="Cerrar aviso" data-close>' + ICON_X + '</button>';
+    box.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]')) { ss('ipo_guest_notice_closed', '1'); box.remove(); }
+    });
+    document.body.appendChild(box);
+  }
+
+  function toastMsg() {
+    var m = ss('ipo_toast'); if (!m) return;
+    ss('ipo_toast', null);
+    var t = document.createElement('div');
+    t.className = 'ipo-toast'; t.setAttribute('role', 'status'); t.textContent = m;
+    document.body.appendChild(t);
+    setTimeout(function () { t.style.opacity = '0'; }, 4000);
+    setTimeout(function () { t.remove(); }, 4400);
+  }
+
+  function init() { css(); header(); guestNotice(); toastMsg(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

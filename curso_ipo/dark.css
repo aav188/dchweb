@@ -262,3 +262,26 @@ html.dark b[style*="0059b5"],html.dark [style*="color:#0059b5"]{color:#8ab4ff !i
 /* Tarjeta de unidad actual (azul, como la píldora del módulo) */
 a.ipo-cur,html.dark a.ipo-cur{background-color:#0071e3;box-shadow:0 2px 8px rgba(0,113,227,.35)}
 a.ipo-cur *,html.dark a.ipo-cur *{color:#fcfbff!important}
+
+/* Barra de tarjetas de unidad: el mismo componente en todos los módulos, preparado para muchas unidades
+   (flechas anterior/siguiente, indicador «Unidad X de N», desplazamiento a la unidad actual: ver persist.js) */
+.ipo-units-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:36px}
+.ipo-units-count{margin:0;font:500 14px/18px Inter,system-ui,sans-serif;color:#414753}
+.ipo-units-count strong{color:#1a1b1f;font-weight:700}
+.ipo-units-ctrl{display:flex;gap:8px}
+.ipo-units-ctrl[hidden]{display:none}
+.ipo-units-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:9999px;border:1px solid #c1c6d6;background:#fff;color:#0059b5;cursor:pointer;transition:background-color .15s,opacity .15s}
+.ipo-units-btn:hover{background:#eeedf3}
+.ipo-units-btn[aria-disabled="true"]{opacity:.4;cursor:default;background:#fff}
+.ipo-units-btn .material-symbols-outlined{font-size:22px}
+.ipo-units-track{position:relative;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:44px;overscroll-behavior-x:contain;padding:10px 10px 16px;margin:-10px -10px 0;
+  --fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.ipo-units.ipo-can-l .ipo-units-track{--fl:40px}
+.ipo-units.ipo-can-r .ipo-units-track{--fr:40px}
+.ipo-units-list{display:flex;gap:1rem;margin:0;padding:0;list-style:none}
+@media (prefers-reduced-motion:no-preference){.ipo-units-track{scroll-behavior:smooth}}
+html.dark .ipo-units-count{color:#c1c6d6}
+html.dark .ipo-units-count strong{color:#e3e2e7}
+html.dark .ipo-units-btn{background:#1b1d23;border-color:#3a3f4a;color:#8ab4ff}
+html.dark .ipo-units-btn:hover{background:#272a32}
+html.dark .ipo-units-btn[aria-disabled="true"]{background:#1b1d23}
