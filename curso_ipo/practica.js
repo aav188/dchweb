@@ -142,6 +142,8 @@
       });
 
       const fbBox = document.createElement('div');
+      fbBox.setAttribute('role', 'status');
+      fbBox.setAttribute('aria-live', 'polite');
       const actionRow = document.createElement('div');
       actionRow.className = 'flex justify-end items-center gap-space-sm pt-2';
 
@@ -273,6 +275,7 @@
       }
 
       const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
       retryBtn.className = 'px-6 py-2.5 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container font-label-md text-label-md shadow-sm transition-all mt-2 flex items-center gap-2';
       retryBtn.innerHTML = `<span class="material-symbols-outlined text-[18px]">replay</span><span>Volver a jugar</span>`;
       retryBtn.onclick = () => renderQuiz();
@@ -336,8 +339,9 @@
       scene.setAttribute('aria-pressed', 'false');
       scene.setAttribute('aria-label', `Tarjeta ${currentIdx + 1} de ${deck.length}: ${c.f}. Pulsa para ver la definición.`);
 
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const cardInner = document.createElement('div');
-      cardInner.className = 'relative w-full h-full duration-500 [transform-style:preserve-3d] transition-transform rounded-2xl shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)]';
+      cardInner.className = `relative w-full h-full ${reduceMotion ? 'duration-0' : 'duration-500'} [transform-style:preserve-3d] transition-transform rounded-2xl shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)]`;
 
       let isFlipped = false;
       const toggleFlip = () => {
@@ -393,6 +397,7 @@
       controls.className = 'flex flex-wrap items-center justify-between gap-space-sm pt-2';
 
       const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
       prevBtn.className = 'px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm';
       prevBtn.innerHTML = `<span class="material-symbols-outlined text-[18px]">chevron_left</span><span>Anterior</span>`;
       prevBtn.onclick = () => { currentIdx--; showCard(); };
@@ -401,6 +406,7 @@
       midGroup.className = 'flex items-center gap-2';
 
       const shuffleBtn = document.createElement('button');
+      shuffleBtn.type = 'button';
       shuffleBtn.className = 'px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm';
       shuffleBtn.innerHTML = `<span class="material-symbols-outlined text-[18px]">shuffle</span><span>Barajar</span>`;
       shuffleBtn.onclick = () => {
@@ -410,6 +416,7 @@
       };
 
       const knowBtn = document.createElement('button');
+      knowBtn.type = 'button';
       knowBtn.className = 'px-4 py-2 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm';
       knowBtn.innerHTML = `<span class="material-symbols-outlined text-[18px]">check</span><span>Me la sé</span>`;
       knowBtn.onclick = markKnown;
@@ -418,6 +425,7 @@
       midGroup.appendChild(knowBtn);
 
       const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
       nextBtn.className = 'px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm';
       nextBtn.innerHTML = `<span>Siguiente</span><span class="material-symbols-outlined text-[18px]">chevron_right</span>`;
       nextBtn.onclick = () => { currentIdx++; showCard(); };
@@ -571,16 +579,19 @@
     btnGroup.className = 'flex items-center gap-2';
 
     const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
     resetBtn.className = 'px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm';
     resetBtn.textContent = 'Reiniciar';
     resetBtn.onclick = () => renderGaps();
 
     const revealBtn = document.createElement('button');
+    revealBtn.type = 'button';
     revealBtn.className = 'px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm';
     revealBtn.textContent = 'Ver soluciones';
     revealBtn.onclick = revealAnswers;
 
     const checkBtn = document.createElement('button');
+    checkBtn.type = 'button';
     checkBtn.className = 'px-5 py-2 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container font-label-md text-label-md transition-all shadow-sm font-semibold';
     checkBtn.textContent = 'Comprobar';
     checkBtn.onclick = checkAnswers;

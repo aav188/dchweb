@@ -1,5 +1,5 @@
 /* Modo noche: se activa con <html class="dark"> (botón de la luna). Generado a partir de las clases de color usadas en las páginas. */
-html.dark{color-scheme:dark}
+html.dark{color-scheme:dark;--bg:#111318;--card:#1b1d23;--low:#21242b;--mid:#272a32;--high:#30343d;--line:#424757;--txt:#e6e7ec;--muted:#b9bfcc;--primary:#8ab4ff;--pc:#0071e3;--pfix:#142143;--ok:#7ddba0;--okbg:#183f2c;--err:#ffb4ab;--errbg:#431814}
 html.dark body{background:#111318;color:#e6e7ec}
 html.dark .bg-\[\#E2DFE1\]{background-color:#30343d}
 html.dark .bg-\[\#d7e2ff\]{background-color:#142143}
@@ -146,7 +146,7 @@ html.dark .text-\[\#414753\]{color:#bfc4cd}
 html.dark .text-\[\#45464f\]{color:#c2c3ca}
 html.dark .text-\[\#717785\]{color:#a1a6af}
 html.dark .text-\[\#9E9BA0\]{color:#938f95}
-html.dark .text-\[\#c7c5d0\]{color:#494657}
+html.dark .text-\[\#c7c5d0\]{color:#9aa1b0}
 html.dark .text-\[\#f59e0b\]{color:#f9c876}
 html.dark .text-amber-700{color:#f8af77}
 html.dark .text-amber-800{color:#f3a97d}
@@ -285,3 +285,24 @@ html.dark .ipo-units-count strong{color:#e3e2e7}
 html.dark .ipo-units-btn{background:#1b1d23;border-color:#3a3f4a;color:#8ab4ff}
 html.dark .ipo-units-btn:hover{background:#272a32}
 html.dark .ipo-units-btn[aria-disabled="true"]{background:#1b1d23}
+html.dark .opt .k{background:#111318;color:#b9bfcc}
+
+/* Contraste WCAG AA en modo claro (tokens unificados frente a variaciones heredadas) */
+html:not(.dark) .text-primary{color:#0059b5}
+html:not(.dark) .ipo-nav a.on{color:#0059b5}
+html:not(.dark) .text-\[\#717785\]{color:#595f6d}
+html:not(.dark) .text-outline-variant:not(.material-symbols-outlined){color:#6c7280}
+
+/* Envolver pestañas de práctica en móvil para evitar desbordamiento horizontal */
+#mode-tabs{flex-wrap:wrap;max-width:100%}
+
+/* Pulido global (tipografía, superficies del navegador y movimiento reducido) */
+html{scrollbar-gutter:stable}
+::selection{background:#d7e2ff;color:#001b3f}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+.ipo-prog b,.orbit-node-pct,.ipo-units-count,.meta,.big,#practice-counts{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto !important}
+  .fc-in,[class*="animate-"]{transition:none !important;animation:none !important}
+}

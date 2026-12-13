@@ -69,8 +69,8 @@ if(bar)bar.style.width=st.pct+'%';
 if(prog)prog.textContent=st.pct+' % visitado ('+st.done+' de '+st.total+' apartados)';
 if(cta){cta.href=(PAGES[path]||{}).href||'#';cta.setAttribute('aria-label',(st.done?'Continuar ':'Empezar ')+(btn.getAttribute('data-title')||'módulo'));}
 if(ctaLabel)ctaLabel.textContent=st.pct>=100?'Repasar módulo':(st.done?'Continuar módulo':'Empezar módulo');
-centralDisplay.classList.add('scale-105');setTimeout(function(){centralDisplay.classList.remove('scale-105');},150);}
-nodes.forEach(function(btn){btn.addEventListener('click',function(){selectNode(btn);});btn.addEventListener('mouseenter',function(){selectNode(btn);});});
+if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches){centralDisplay.classList.add('scale-105');setTimeout(function(){centralDisplay.classList.remove('scale-105');},150);}}
+nodes.forEach(function(btn){btn.addEventListener('click',function(){selectNode(btn);});btn.addEventListener('mouseenter',function(){selectNode(btn);});btn.addEventListener('focus',function(){selectNode(btn);});});
 function heroCta(){var a=document.getElementById('hero-start-cta'),l=document.getElementById('hero-start-label');if(!a||!l)return;var last=null;try{last=JSON.parse(localStorage.getItem('ipo_last_page')||'null');}catch(e){last=null;}
 var src=(window.IPO_PAGES&&window.IPO_PAGES.length)?window.IPO_PAGES:ALL;
 if(last&&src.indexOf(last)!==-1){a.href=last;l.textContent='Continuar donde lo dejaste';}else{a.href='pilares.html';l.textContent='Empezar por el Módulo 1';}}
