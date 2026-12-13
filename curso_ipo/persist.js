@@ -524,25 +524,60 @@
 /* Buscador rápido global (⌘K / Ctrl+K y botón #cmd-search-btn en todas las pantallas) */
 (function () {
   var INDEX = [
-    { t: 'M1 · Fundamentos de IPO', c: 'Módulo 1', d: 'Pilares de la Interacción Persona-Ordenador, usabilidad y UX.', href: 'pilares.html' },
-    { t: 'Usabilidad (ISO 9241-11)', c: 'Módulo 1', d: 'Definición, importancia, beneficios, atributos y usabilidad web.', href: 'usabilidad.html' },
-    { t: 'Experiencia de Usuario (UX)', c: 'Módulo 1', d: 'Factores emocionales, perceptivos y diferencia con usabilidad.', href: 'ux.html' },
-    { t: 'M2 · El Factor Humano', c: 'Módulo 2', d: 'Percepción visual, leyes de la Gestalt, memoria y cognición.', href: 'modulo-2.html' },
-    { t: 'Percepción visual y Gestalt', c: 'Módulo 2', d: 'Proximidad, semejanza, cierre, continuidad y figura-fondo.', href: 'modulo-2-02-percepcion.html' },
-    { t: 'Memoria humana y carga cognitiva', c: 'Módulo 2', d: 'Memoria sensorial, de trabajo (ley de Miller) y a largo plazo.', href: 'modulo-2-03-memoria.html' },
-    { t: 'M3 · Diseño Centrado en el Usuario (DCU)', c: 'Módulo 3', d: 'Norma ISO 9241-210, diseño contextual, enfoques y fases del DCU.', href: 'modulo-3.html' },
-    { t: 'Modelo de proceso MPIu+a', c: 'Módulo 3', d: 'Ingeniería de la Usabilidad y la Accesibilidad (Dr. Toni Granollers).', href: 'modulo-3-03-modelo-mpiua.html' },
-    { t: 'Modelo mental y Affordance', c: 'Módulo 3', d: 'Asequibilidad, modelos conceptuales y diseño de la interacción.', href: 'modulo-3-fase-diseno-03-modelo-mental.html' },
-    { t: 'M4 · Análisis de Requisitos', c: 'Módulo 4', d: 'Análisis etnográfico, stakeholders, perfiles de usuario, objetos y plataforma.', href: 'modulo-4.html' },
-    { t: 'M5 · Prototipado', c: 'Módulo 5', d: 'Fidelidad, dimensiones, prototipado en papel, contextual y técnicas.', href: 'modulo-5.html' },
-    { t: 'M6 · Evaluación de Usabilidad y UX', c: 'Módulo 6', d: 'Plan de evaluación, heurísticas de Nielsen, métricas SUS/SEQ/NASA-TLX.', href: 'modulo-6.html' },
-    { t: '10 Heurísticas de Jakob Nielsen y métodos', c: 'Módulo 6', d: 'Planificación, evaluación heurística, card sorting y pruebas con usuarios.', href: 'modulo-6-03-plan-metodos.html' },
-    { t: 'M7 · Accesibilidad y WCAG 2.2', c: 'Accesibilidad', d: 'Interfaces accesibles, tecnologías de apoyo, Internet inclusivo y principios POUR.', href: 'accesibilidad.html' },
-    { t: 'Explorar Conceptos (Glosario IPO)', c: 'Glosario', d: '44 conceptos clave de IPO con definiciones y enlaces directos a cada módulo.', href: 'conceptos.html' },
-    { t: 'Guía MPIu+a', c: 'Metodología', d: 'Visión completa de las fases, iteraciones y artefactos de MPIu+a.', href: 'mpiua.html' },
-    { t: 'Recursos y bibliografía', c: 'Recursos', d: 'Artículos, normas ISO/WCAG, herramientas y lecturas recomendadas.', href: 'recursos.html' },
-    { t: 'Blog IPO', c: 'Blog', d: 'Artículos de divulgación y casos prácticos sobre HCI y UX.', href: 'blog.html' },
-    { t: 'Mi progreso', c: 'Cuenta', d: 'Resumen de páginas vistas, prácticas completadas y última lección.', href: 'mi-progreso.html' }
+    {"k": 0, "t": "M1 · Fundamentos de IPO", "c": "Módulo 1", "d": "Pilares de la Interacción Persona-Ordenador: usabilidad, UX y accesibilidad.", "href": "pilares.html", "kw": "m1 modulo 1 módulo 1 mod1 fundamentos pilares ipo hci"},
+    {"k": 0, "t": "M2 · El Factor Humano", "c": "Módulo 2", "d": "Percepción visual, Gestalt, memoria y cognición.", "href": "modulo-2.html", "kw": "m2 modulo 2 módulo 2 mod2 factor humano psicologia"},
+    {"k": 0, "t": "M3 · Diseño Centrado en el Usuario (DCU)", "c": "Módulo 3", "d": "ISO 9241-210, diseño contextual, enfoques y fases del DCU.", "href": "modulo-3.html", "kw": "m3 modulo 3 módulo 3 mod3 dcu ucd centrado usuario"},
+    {"k": 0, "t": "M4 · Análisis de Requisitos", "c": "Módulo 4", "d": "Análisis etnográfico, stakeholders, perfiles de usuario, objetos y plataforma.", "href": "modulo-4.html", "kw": "m4 modulo 4 módulo 4 mod4 requisitos analisis"},
+    {"k": 0, "t": "M5 · Prototipado", "c": "Módulo 5", "d": "Fidelidad, dimensiones, prototipado contextual, técnicas y alternativas de diseño.", "href": "modulo-5.html", "kw": "m5 modulo 5 módulo 5 mod5 prototipo prototipos"},
+    {"k": 0, "t": "M6 · Evaluación de Usabilidad y UX", "c": "Módulo 6", "d": "Plan de evaluación, heurísticas, métricas y documentación.", "href": "modulo-6.html", "kw": "m6 modulo 6 módulo 6 mod6 evaluacion test usuarios"},
+    {"k": 0, "t": "M7 · Accesibilidad (WCAG)", "c": "Módulo 7", "d": "Interfaces accesibles, tecnologías de apoyo, Internet inclusivo y principios POUR.", "href": "accesibilidad.html", "kw": "m7 modulo 7 módulo 7 mod7 accesibilidad wcag a11y pour"},
+    {"k": 1, "t": "Usabilidad (ISO 9241-11)", "c": "M1 · Fundamentos", "d": "Definición, importancia, beneficios, atributos y usabilidad web.", "href": "usabilidad.html", "kw": "m1 modulo 1 pilar 1 usabilidad iso 9241"},
+    {"k": 1, "t": "Definición de Usabilidad", "c": "M1 · Usabilidad 01", "d": "Qué es la usabilidad según la ISO 9241-11.", "href": "usabilidad-01-definicion.html", "kw": "m1 modulo 1 definicion eficacia eficiencia satisfaccion"},
+    {"k": 1, "t": "Importancia de la Usabilidad", "c": "M1 · Usabilidad 02", "d": "Por qué importa la usabilidad.", "href": "usabilidad-02-importancia.html", "kw": "m1 modulo 1"},
+    {"k": 1, "t": "Beneficios de la Usabilidad", "c": "M1 · Usabilidad 03", "d": "Beneficios para usuarios y organizaciones.", "href": "usabilidad-03-beneficios.html", "kw": "m1 modulo 1 roi"},
+    {"k": 1, "t": "Atributos de Usabilidad", "c": "M1 · Usabilidad 04", "d": "Facilidad de aprendizaje, eficiencia, memorabilidad, errores y satisfacción.", "href": "usabilidad-04-atributos.html", "kw": "m1 modulo 1 nielsen atributos"},
+    {"k": 1, "t": "Calidad de Software y Usabilidad", "c": "M1 · Usabilidad 05", "d": "Usabilidad dentro de la calidad del software.", "href": "usabilidad-05-calidad-software.html", "kw": "m1 modulo 1 iso 25010"},
+    {"k": 1, "t": "La Usabilidad en la Web", "c": "M1 · Usabilidad 06", "d": "Usabilidad web y paradigma de la inmediatez.", "href": "usabilidad-06-usabilidad-web.html", "kw": "m1 modulo 1 web krug"},
+    {"k": 1, "t": "Experiencia de Usuario (UX)", "c": "M1 · Fundamentos", "d": "Factores emocionales y perceptivos; diferencia con usabilidad.", "href": "ux.html", "kw": "m1 modulo 1 pilar 2 ux user experience"},
+    {"k": 1, "t": "Test y flashcards · Fundamentos de IPO", "c": "M1 · Práctica", "d": "Test, flashcards y huecos del módulo 1.", "href": "pilares-practica.html", "kw": "m1 modulo 1 practica test flashcards"},
+    {"k": 1, "t": "01 El Factor Humano: Introducción", "c": "M2 · Unidad 01", "d": "Bases y conceptos clave del factor humano.", "href": "modulo-2.html", "kw": "m2 modulo 2 introduccion"},
+    {"k": 1, "t": "02 Percepción visual y Gestalt", "c": "M2 · Unidad 02", "d": "Sistemas visual, auditivo y háptico; proximidad, semejanza, cierre, continuidad y figura-fondo.", "href": "modulo-2-02-percepcion.html", "kw": "m2 modulo 2 gestalt percepcion vision color contraste"},
+    {"k": 1, "t": "03 Memoria humana y carga cognitiva", "c": "M2 · Unidad 03", "d": "MHP, MCP, MLP, ley de Miller y carga cognitiva.", "href": "modulo-2-03-memoria.html", "kw": "m2 modulo 2 memoria miller cognitiva"},
+    {"k": 1, "t": "01 Diseño Centrado en el Usuario: Fundamentos", "c": "M3 · Unidad 01", "d": "Qué significa diseñar para el usuario.", "href": "modulo-3.html", "kw": "m3 modulo 3 dcu fundamentos"},
+    {"k": 1, "t": "02 Teoría del DCU", "c": "M3 · Unidad 02", "d": "Normativa, principios y enfoques del DCU.", "href": "modulo-3-02-teoria.html", "kw": "m3 modulo 3 dcu teoria"},
+    {"k": 1, "t": "Normativa ISO 9241-210", "c": "M3 · Unidad 02.1", "d": "Norma ISO sobre diseño centrado en las personas.", "href": "modulo-3-02-1-normativa.html", "kw": "m3 modulo 3 iso 9241 normativa"},
+    {"k": 1, "t": "Diseño contextual", "c": "M3 · Unidad 02.2", "d": "Diseño contextual y participación de usuarios.", "href": "modulo-3-02-2-contextual.html", "kw": "m3 modulo 3 contextual participativo"},
+    {"k": 1, "t": "Diferencias entre enfoques de diseño", "c": "M3 · Unidad 02.3", "d": "Diseño centrado en el sistema, el usuario y la actividad.", "href": "modulo-3-02-3-enfoques.html", "kw": "m3 modulo 3 enfoques"},
+    {"k": 1, "t": "03 Modelo de proceso MPIu+a", "c": "M3 · Unidad 03", "d": "Ingeniería de la Usabilidad y la Accesibilidad (Dr. Toni Granollers).", "href": "modulo-3-03-modelo-mpiua.html", "kw": "m3 modulo 3 mpiua mpiu+a modelo proceso"},
+    {"k": 1, "t": "Fase de diseño", "c": "M3 · MPIu+a", "d": "Fase de diseño del modelo MPIu+a.", "href": "modulo-3-fase-diseno.html", "kw": "m3 modulo 3 mpiua diseño"},
+    {"k": 1, "t": "Objetivos del diseño", "c": "M3 · Fase de diseño 01", "d": "Objetivos del diseño en MPIu+a.", "href": "modulo-3-fase-diseno-01-objetivos.html", "kw": "m3 modulo 3 mpiua"},
+    {"k": 1, "t": "Factores humanos en el diseño", "c": "M3 · Fase de diseño 02", "d": "Factores humanos en la fase de diseño.", "href": "modulo-3-fase-diseno-02-factores-humanos.html", "kw": "m3 modulo 3 mpiua"},
+    {"k": 1, "t": "Modelo mental y Affordance", "c": "M3 · Fase de diseño 03", "d": "Asequibilidad, modelos conceptuales y modelo mental.", "href": "modulo-3-fase-diseno-03-modelo-mental.html", "kw": "m3 modulo 3 mpiua affordance norman"},
+    {"k": 1, "t": "Fase de implementación", "c": "M3 · MPIu+a", "d": "Fase de implementación del modelo MPIu+a.", "href": "modulo-3-fase-implementacion.html", "kw": "m3 modulo 3 mpiua aria"},
+    {"k": 1, "t": "Fase de lanzamiento", "c": "M3 · MPIu+a", "d": "Fase de lanzamiento del modelo MPIu+a.", "href": "modulo-3-fase-lanzamiento.html", "kw": "m3 modulo 3 mpiua"},
+    {"k": 1, "t": "01 Introducción y análisis etnográfico", "c": "M4 · Unidad 01", "d": "Observación y análisis etnográfico.", "href": "modulo-4-01-introduccion-etnografico.html", "kw": "m4 modulo 4 etnografia etnografico"},
+    {"k": 1, "t": "02 Implicados y clasificar usuarios", "c": "M4 · Unidad 02", "d": "Stakeholders, usuarios y perfiles.", "href": "modulo-4-02-stakeholders-usuarios.html", "kw": "m4 modulo 4 stakeholders persona perfiles"},
+    {"k": 1, "t": "03 Objetos y objetivos", "c": "M4 · Unidad 03", "d": "Objetos y objetivos de usuario.", "href": "modulo-4-03-objetos-objetivos.html", "kw": "m4 modulo 4"},
+    {"k": 1, "t": "04 Plataforma y reflexión", "c": "M4 · Unidad 04", "d": "Plataforma y reflexión final.", "href": "modulo-4-04-plataforma-reflexion.html", "kw": "m4 modulo 4"},
+    {"k": 1, "t": "01 Introducción y qué es un prototipo", "c": "M5 · Unidad 01", "d": "Para qué sirve prototipar.", "href": "modulo-5-01-introduccion-prototipo.html", "kw": "m5 modulo 5 prototipo"},
+    {"k": 1, "t": "02 Fidelidad y dimensiones", "c": "M5 · Unidad 02", "d": "Baja/alta fidelidad y horizontal/vertical.", "href": "modulo-5-02-fidelidad-dimensiones.html", "kw": "m5 modulo 5 fidelidad wireframe figma"},
+    {"k": 1, "t": "03 Prototipado contextual y técnicas", "c": "M5 · Unidad 03", "d": "TADEUS y técnicas de prototipado.", "href": "modulo-5-03-contextual-tecnicas.html", "kw": "m5 modulo 5 tadeus papel storyboard"},
+    {"k": 1, "t": "04 Alternativas de diseño", "c": "M5 · Unidad 04", "d": "Explorar y comparar opciones.", "href": "modulo-5-04-alternativas.html", "kw": "m5 modulo 5"},
+    {"k": 1, "t": "01 Introducción y objetivos", "c": "M6 · Unidad 01", "d": "Introducción a la evaluación.", "href": "modulo-6-01-introduccion-objetivos.html", "kw": "m6 modulo 6 evaluacion"},
+    {"k": 1, "t": "02 Dónde se evalúa y clasificación", "c": "M6 · Unidad 02", "d": "Lugar y clasificación de la evaluación.", "href": "modulo-6-02-lugar-clasificacion.html", "kw": "m6 modulo 6 laboratorio campo"},
+    {"k": 1, "t": "03 Plan y métodos de usabilidad", "c": "M6 · Unidad 03", "d": "Heurísticas de Nielsen, card sorting y pruebas con usuarios.", "href": "modulo-6-03-plan-metodos.html", "kw": "m6 modulo 6 nielsen heuristicas card sorting test usuarios"},
+    {"k": 1, "t": "04 Métricas y accesibilidad", "c": "M6 · Unidad 04", "d": "Métricas SUS, SEQ, NASA-TLX y accesibilidad.", "href": "modulo-6-04-metricas-accesibilidad.html", "kw": "m6 modulo 6 sus seq nasa tlx wcag wave lighthouse"},
+    {"k": 1, "t": "05 Documentar la evaluación", "c": "M6 · Unidad 05", "d": "Informe de evaluación.", "href": "modulo-6-05-documentar.html", "kw": "m6 modulo 6 informe"},
+    {"k": 1, "t": "01 Accesibilidad de las interfaces", "c": "M7 · Unidad 01", "d": "Interfaces accesibles y tecnologías de apoyo.", "href": "accesibilidad-01-interfaces.html", "kw": "m7 modulo 7 a11y interfaces"},
+    {"k": 1, "t": "02 Una necesidad general", "c": "M7 · Unidad 02", "d": "La accesibilidad como necesidad de todos.", "href": "accesibilidad-02-necesidad-general.html", "kw": "m7 modulo 7 a11y discapacidad"},
+    {"k": 1, "t": "03 Accesibilidad en Internet", "c": "M7 · Unidad 03", "d": "WCAG 2.2, POUR y Web inclusiva.", "href": "accesibilidad-03-internet.html", "kw": "m7 modulo 7 wcag pour w3c"},
+    {"k": 1, "t": "04 Motivos para ser accesible", "c": "M7 · Unidad 04", "d": "Motivos legales, éticos y de negocio.", "href": "accesibilidad-04-motivos.html", "kw": "m7 modulo 7 roi ley"},
+    {"k": 2, "t": "Explorar Conceptos (Glosario IPO)", "c": "Glosario", "d": "44 conceptos clave con definiciones y enlaces a cada módulo.", "href": "conceptos.html", "kw": "glosario conceptos terminos fitts hick gestalt"},
+    {"k": 2, "t": "Guía MPIu+a", "c": "Metodología", "d": "Fases, iteraciones y artefactos de MPIu+a.", "href": "mpiua.html", "kw": "mpiua mpiu+a modelo proceso"},
+    {"k": 2, "t": "Recursos y bibliografía", "c": "Recursos", "d": "Libros, normas ISO/WCAG, herramientas, plantillas y enlaces.", "href": "recursos.html", "kw": "recursos bibliografia libros herramientas plantillas normas"},
+    {"k": 2, "t": "Blog IPO", "c": "Blog", "d": "Artículos de divulgación y casos prácticos sobre HCI y UX.", "href": "blog.html", "kw": "blog articulos"},
+    {"k": 2, "t": "Mi progreso", "c": "Cuenta", "d": "Páginas vistas, prácticas completadas y última lección.", "href": "mi-progreso.html", "kw": "progreso cuenta perfil"},
+    {"k": 2, "t": "Inicio", "c": "Curso IPO", "d": "Página principal del curso y mapa de módulos.", "href": "index.html", "kw": "inicio home portada"}
   ];
 
   function norm(s) {
@@ -552,6 +587,35 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+
+  var HAY = INDEX.map(function (it) {
+    var key = norm(it.kw);
+    return { it: it, t: norm(it.t), c: norm(it.c), d: norm(it.d), kw: key, kws: key.split(/\s+/) };
+  });
+  /* Cada palabra de la búsqueda debe aparecer (por inicio de palabra o dentro del texto).
+     Orden: coincidencia exacta con alias (m1, módulo 1…) > inicio de palabra en título/alias > resto.
+     Con «m» salen M1…M7; con «m3», el módulo 3 y luego sus unidades. */
+  function rank(toks) {
+    if (!toks.length) return INDEX.filter(function (it) { return it.k === 0 || it.href === 'conceptos.html' || it.href === 'recursos.html'; });
+    var res = [];
+    HAY.forEach(function (h, i) {
+      var score = 0, ok = true;
+      toks.forEach(function (tk) {
+        var words = (h.t + ' ' + h.c + ' ' + h.kw).split(/\s+/);
+        var s = 0;
+        if (h.kws.indexOf(tk) !== -1) s = 60;
+        else if (h.kws.some(function (w) { return w.indexOf(tk) === 0; })) s = 45;
+        else if (words.some(function (w) { return w.indexOf(tk) === 0; })) s = 35;
+        else if (h.t.indexOf(tk) !== -1) s = 20;
+        else if (h.c.indexOf(tk) !== -1 || h.kw.indexOf(tk) !== -1) s = 12;
+        else if (h.d.indexOf(tk) !== -1) s = 6;
+        if (!s) ok = false; score += s;
+      });
+      if (ok) res.push({ it: h.it, s: score - h.it.k * 8, i: i });
+    });
+    res.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+    return res.map(function (r) { return r.it; });
   }
 
   function initSearch() {
@@ -608,7 +672,7 @@
       '<div class="ipo-s-box">' +
         '<div class="ipo-s-head">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>' +
-          '<input type="search" id="ipo-search-input" class="ipo-s-in" placeholder="Buscar módulos, conceptos, Nielsen, WCAG, MPIu+a…" autocomplete="off" aria-label="Buscar en el curso">' +
+          '<input type="search" id="ipo-search-input" class="ipo-s-in" placeholder="Buscar: M1, M2, Gestalt, Nielsen, WCAG, MPIu+a…" autocomplete="off" aria-label="Buscar en el curso">' +
           '<button type="button" class="ipo-s-esc" id="ipo-search-close" aria-label="Cerrar buscador">ESC</button>' +
         '</div>' +
         '<div class="ipo-s-list" id="ipo-search-list" role="listbox"></div>' +
@@ -623,14 +687,12 @@
     var lastFocus = null;
 
     function render(q) {
-      var nq = norm(q.trim());
-      var items = INDEX.filter(function (it) {
-        return !nq || norm(it.t).indexOf(nq) !== -1 || norm(it.c).indexOf(nq) !== -1 || norm(it.d).indexOf(nq) !== -1;
-      });
+      var toks = norm(q.trim()).replace(/\b(?:m|mod|modulo)\s*(\d)\b/g, 'm$1').replace(/[^a-z0-9+.\s]/g, ' ').split(/\s+/).filter(Boolean);
+      var items = rank(toks);
       activeIdx = 0;
       if (!items.length) {
         input.removeAttribute('aria-activedescendant');
-        list.innerHTML = '<div class="ipo-s-empty">No se encontraron resultados para «' + esc(q) + '». Prueba con «Gestalt», «Nielsen», «WCAG» o «MPIu+a».</div>';
+        list.innerHTML = '<div class="ipo-s-empty">No se encontraron resultados para «' + esc(q) + '». Prueba con «M3», «Gestalt», «Nielsen», «WCAG» o «MPIu+a».</div>';
         return;
       }
       list.innerHTML = items.map(function (it, i) {
