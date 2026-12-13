@@ -294,7 +294,9 @@ html:not(.dark) .text-\[\#73665A\]{color:#6B5E4E}
 html:not(.dark) .text-outline-variant:not(.material-symbols-outlined){color:#6B5E4E}
 
 /* Envolver pestañas de práctica en móvil para evitar desbordamiento horizontal */
-#mode-tabs{flex-wrap:wrap;max-width:100%}
+#mode-tabs{flex-wrap:nowrap;max-width:100%}
+#mode-tabs+div{display:none !important} /* atajos de teclado: se ocultan para que las tres pestañas vayan en una fila */
+@media (max-width:639px){#mode-tabs{flex-wrap:wrap}}
 
 /* Pulido global (tipografía, superficies del navegador y movimiento reducido) */
 html{scrollbar-gutter:stable}
