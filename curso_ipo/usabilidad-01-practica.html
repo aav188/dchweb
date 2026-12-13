@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="h-full bg-[#faf8fe]" lang="es"><head><script>try{if(localStorage.getItem("ipo_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script><link rel="stylesheet" href="dark.css?v=3">
+<html class="h-full bg-[#FDF8F0]" lang="es"><head><script>try{if(localStorage.getItem("ipo_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script><link rel="stylesheet" href="dark.css?v=3">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Curso IPO — Usabilidad 01: Definición (con Test, Flashcards y Huecos)</title><meta name="description" content="Curso IPO — Usabilidad 01: Definición (con Test, Flashcards y Huecos) — Plataforma didáctica universitaria de Interacción Persona-Ordenador (UdL · GRIHO)."/>
@@ -13,10 +13,10 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        primary: { DEFAULT: '#0071e3', hover: '#0059b5', light: '#e8f2ff', border: '#abc7ff' },
-        surface: { DEFAULT: '#faf8fe', low: '#f4f3f8', mid: '#eeedf3', high: '#e9e7ed', card: '#ffffff' },
-        outline: { DEFAULT: '#717785', variant: '#c7c5d0' },
-        'on-surface': { DEFAULT: '#1a1b1f', variant: '#414753' }
+        primary: { DEFAULT: '#F0122D', hover: '#C8102A', light: '#FEEEF0', border: '#F7A8B3' },
+        surface: { DEFAULT: '#FDF8F0', low: '#F8F0E3', mid: '#F3E9DA', high: '#EEE3D2', card: '#ffffff' },
+        outline: { DEFAULT: '#73665A', variant: '#D9CCB8' },
+        'on-surface': { DEFAULT: '#5C3317', variant: '#4A3F35' }
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
@@ -27,14 +27,14 @@ tailwind.config = {
 }
 </script>
 <style>
-:root{--bg:#faf8fe;--card:#fff;--low:#f4f3f8;--mid:#eeedf3;--high:#e9e7ed;--line:#c1c6d6;--txt:#1a1b1f;--muted:#414753;--primary:#0059b5;--pc:#0071e3;--pfix:#d7e2ff;--ok:#1b7f3b;--okbg:#e3f4e8;--err:#ba1a1a;--errbg:#ffdad6;--r:16px}
+:root{--bg:#FDF8F0;--card:#fff;--low:#F8F0E3;--mid:#F3E9DA;--high:#EEE3D2;--line:#D9CCB8;--txt:#5C3317;--muted:#4A3F35;--primary:#C8102A;--pc:#F0122D;--pfix:#FDE0E4;--ok:#1b7f3b;--okbg:#e3f4e8;--err:#ba1a1a;--errbg:#ffdad6;--r:16px}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
 .tab{border:0;background:var(--low);color:var(--muted);padding:8px 18px;border-radius:999px;font:600 14px Inter,sans-serif;cursor:pointer;transition:all .2s}
 .tab:hover{background:var(--mid);color:var(--txt)}
-.tab.on{background:var(--pc);color:#fff;box-shadow:0 2px 8px rgba(0,113,227,.22)}
-.card{background:var(--card);border-radius:var(--r);padding:24px;border:1px solid rgba(193,198,214,.35);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.tab.on{background:var(--pc);color:#fff;box-shadow:0 2px 8px rgba(240,18,45,.22)}
+.card{background:var(--card);border-radius:var(--r);padding:24px;border:1px solid rgba(217,204,184,.35);box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .meta{display:flex;justify-content:space-between;align-items:center;font:600 13px 'JetBrains Mono',monospace;color:var(--muted);margin-bottom:12px}
 .bar{height:6px;background:var(--mid);border-radius:99px;overflow:hidden;margin-bottom:20px}
 .bar>i{display:block;height:100%;background:var(--pc);transition:width .3s}
@@ -55,7 +55,7 @@ body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-seri
 .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap;align-items:center}
 .btn{border:0;border-radius:10px;padding:10px 20px;font:600 14px Inter,sans-serif;cursor:pointer;background:var(--low);color:var(--txt);transition:all .15s}
 .btn:hover{background:var(--mid)}
-.btn.p{background:var(--pc);color:#fff;box-shadow:0 2px 10px rgba(0,113,227,.25)}
+.btn.p{background:var(--pc);color:#fff;box-shadow:0 2px 10px rgba(240,18,45,.25)}
 .btn.p:hover{background:var(--primary)}
 .score{text-align:center;padding:16px 0}
 .big{font-size:56px;font-weight:800;letter-spacing:-.03em;color:var(--pc);line-height:1}
@@ -66,7 +66,7 @@ body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-seri
 .fc{perspective:1200px;height:290px;cursor:pointer;margin-bottom:8px}
 .fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .fc.flip .fc-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;box-shadow:0 1px 3px rgba(0,0,0,.05);border:1px solid rgba(193,198,214,.35)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;box-shadow:0 1px 3px rgba(0,0,0,.05);border:1px solid rgba(217,204,184,.35)}
 .front{background:var(--card)}
 .front h2{font-size:24px;letter-spacing:-.015em;margin:0;font-weight:700;color:var(--txt)}
 .back{background:var(--pc);color:#fff;transform:rotateY(180deg);font-size:16px;line-height:1.55;font-weight:500;padding:32px}
@@ -74,9 +74,9 @@ body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-seri
 .back .hint{color:rgba(255,255,255,.8)}
 /* gaps */
 .bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}
-.chip{background:var(--mid);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;font-family:'JetBrains Mono',monospace;border:1px solid rgba(193,198,214,.5);cursor:default}
+.chip{background:var(--mid);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;font-family:'JetBrains Mono',monospace;border:1px solid rgba(217,204,184,.5);cursor:default}
 .chip.used{opacity:.35;text-decoration:line-through;background:var(--low)}
-.gp{background:var(--card);border-radius:var(--r);padding:20px 24px;box-shadow:0 1px 3px rgba(0,0,0,.04);border:1px solid rgba(193,198,214,.35);margin-bottom:14px}
+.gp{background:var(--card);border-radius:var(--r);padding:20px 24px;box-shadow:0 1px 3px rgba(0,0,0,.04);border:1px solid rgba(217,204,184,.35);margin-bottom:14px}
 .gp h3{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--pc);display:flex;align-items:center;gap:6px}
 .gp p{margin:0;font-size:15px;line-height:2.2;color:var(--txt)}
 .gap{border:0;border-bottom:2px solid var(--line);background:var(--low);border-radius:6px 6px 0 0;padding:2px 8px;font:600 14px 'JetBrains Mono',monospace;color:var(--txt);text-align:center;outline:none;transition:border-color .2s}
@@ -86,71 +86,71 @@ body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-seri
 .gapscore{font-weight:700;color:var(--pc);margin-right:auto;align-self:center;font-size:15px}
 .kbd{font:500 12px 'JetBrains Mono',monospace;color:var(--muted);text-align:center;margin-top:16px}
 </style>
-</head>
-<body class="min-h-full flex flex-col bg-[#faf8fe] text-[#1a1b1f] antialiased">
+<link rel="icon" type="image/png" href="img/logo-ipo.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"></head>
+<body class="min-h-full flex flex-col bg-[#FDF8F0] text-[#5C3317] antialiased">
 <!-- ================= CABECERA PERSISTENTE ================= -->
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#dad9df] shadow-[0_1px_6px_rgba(0,0,0,0.03)]">
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E2D5C0] shadow-[0_1px_6px_rgba(0,0,0,0.03)]">
 <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
 <!-- Top Row: Brand & Navigation -->
-<div class="h-16 flex items-center justify-between gap-4"><style>.ipo-top{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:56px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#1a1b1f;line-height:1.2}
+<div class="h-16 flex items-center justify-between gap-4"><style>.ipo-top{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:56px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#5C3317;line-height:1.2}
 .ipo-top *{box-sizing:border-box}.ipo-top a{text-decoration:none;color:inherit}
 .ipo-brand{display:flex;align-items:center;gap:16px;flex:none}
-.ipo-logo{width:36px;height:36px;border-radius:8px;background:#0071e3;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;letter-spacing:-.005em}
-.ipo-bt{display:flex;flex-direction:column;line-height:1.2}.ipo-bt b{font-size:17px;font-weight:600;letter-spacing:-.005em;color:#1a1b1f}.ipo-bt small{font-size:12px;font-weight:600;color:#414753;letter-spacing:.02em}
+.ipo-logo{width:36px;height:36px;border-radius:8px;display:block;object-fit:contain}
+.ipo-bt{display:flex;flex-direction:column;line-height:1.2}.ipo-bt b{font-size:17px;font-weight:600;letter-spacing:-.005em;color:#5C3317}.ipo-bt small{font-size:12px;font-weight:600;color:#4A3F35;letter-spacing:.02em}
 .ipo-nav{display:none;align-items:center;gap:24px}@media(min-width:1280px){.ipo-nav{display:flex}}
-.ipo-nav a{font-size:14px;font-weight:500;color:#414753;transition:color .15s;white-space:nowrap}.ipo-nav a:hover{color:#1a1b1f}.ipo-nav a.on{color:#0071e3}
+.ipo-nav a{font-size:14px;font-weight:500;color:#4A3F35;transition:color .15s;white-space:nowrap}.ipo-nav a:hover{color:#5C3317}.ipo-nav a.on{color:#F0122D}
 .ipo-right{display:flex;align-items:center;gap:16px;flex:none}
-.ipo-btn{display:flex;align-items:center;gap:8px;background:#f4f3f8;border:0;border-radius:8px;padding:4px 16px;height:32px;color:#414753;font:400 14px Inter,system-ui,sans-serif;cursor:pointer}
-.ipo-btn kbd{background:#fff;padding:2px 4px;border-radius:4px;font:400 13px 'JetBrains Mono',monospace;color:#717785}
-.ipo-ic{width:32px;height:32px;border-radius:8px;background:#f4f3f8;display:flex;align-items:center;justify-content:center;border:0;color:#414753;cursor:pointer;padding:0}
-.ipo-prog{display:flex;align-items:center;gap:8px;background:#f4f3f8;border-radius:9999px;padding:4px 16px;height:32px;font-size:12px;font-weight:600;color:#414753;white-space:nowrap}.ipo-prog b{color:#0059b5;font-weight:700}
-.ipo-av{width:32px;height:32px;border-radius:9999px;background:#0059b5;display:flex;align-items:center;justify-content:center;color:#fff}
+.ipo-btn{display:flex;align-items:center;gap:8px;background:#F8F0E3;border:0;border-radius:8px;padding:4px 16px;height:32px;color:#4A3F35;font:400 14px Inter,system-ui,sans-serif;cursor:pointer}
+.ipo-btn kbd{background:#fff;padding:2px 4px;border-radius:4px;font:400 13px 'JetBrains Mono',monospace;color:#73665A}
+.ipo-ic{width:32px;height:32px;border-radius:8px;background:#F8F0E3;display:flex;align-items:center;justify-content:center;border:0;color:#4A3F35;cursor:pointer;padding:0}
+.ipo-prog{display:flex;align-items:center;gap:8px;background:#F8F0E3;border-radius:9999px;padding:4px 16px;height:32px;font-size:12px;font-weight:600;color:#4A3F35;white-space:nowrap}.ipo-prog b{color:#C8102A;font-weight:700}
+.ipo-av{width:32px;height:32px;border-radius:9999px;background:#C8102A;display:flex;align-items:center;justify-content:center;color:#fff}
 .ipo-top svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ipo-dd{position:relative;align-self:stretch;display:flex;align-items:center}
 .ipo-ddb{display:flex;align-items:center;gap:4px}.ipo-ddb svg{width:16px;height:16px;transition:transform .2s}
 .ipo-dd:hover .ipo-ddb svg,.ipo-dd:focus-within .ipo-ddb svg{transform:rotate(180deg)}
-.ipo-menu{display:none;position:absolute;left:0;top:calc(100% - 6px);width:372px;background:#fff;border:1px solid #e3e2e7;border-radius:16px;box-shadow:0 12px 32px -4px rgba(0,0,0,.14);padding:8px;z-index:100}
+.ipo-menu{display:none;position:absolute;left:0;top:calc(100% - 6px);width:372px;background:#fff;border:1px solid #E8DCC9;border-radius:16px;box-shadow:0 12px 32px -4px rgba(0,0,0,.14);padding:8px;z-index:100}
 .ipo-dd:hover .ipo-menu,.ipo-dd:focus-within .ipo-menu{display:block}
-.ipo-mh{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 8px;margin-bottom:4px;border-bottom:1px solid #e9e7ed}
-.ipo-mh span{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#717785}.ipo-mh em{font-style:normal;font-size:10px;font-weight:700;color:#0059b5;background:#d7e2ff;padding:2px 6px;border-radius:9999px}
+.ipo-mh{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 8px;margin-bottom:4px;border-bottom:1px solid #EEE3D2}
+.ipo-mh span{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#73665A}.ipo-mh em{font-style:normal;font-size:10px;font-weight:700;color:#C8102A;background:#FDE0E4;padding:2px 6px;border-radius:9999px}
 .ipo-ml{max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
-.ipo-mi{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:12px;font-size:14px;color:#1a1b1f !important}
-.ipo-mi:hover{background:#e9e7ed}.ipo-mi>span:first-child{display:flex;align-items:center;gap:8px;font-weight:500;min-width:0}
-.ipo-n{min-width:20px;height:20px;padding:0 5px;border-radius:9999px;background:#0071e3;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
-.ipo-s{white-space:nowrap;font-size:10px;font-weight:600;color:#0071e3;background:rgba(0,113,227,.1);padding:2px 6px;border-radius:6px;flex:none}
-.ipo-mi.off .ipo-n{background:#c1c6d6}.ipo-mi.off{color:#717785 !important}.ipo-mi.off .ipo-s{color:#717785;background:#eeedf3}
-@media(max-width:767px){.ipo-btn span,.ipo-btn kbd,.ipo-prog{display:none}.ipo-bt small{display:none}}</style><div class="ipo-top"><a class="ipo-brand" href="index.html"><span class="ipo-logo">IPO</span><span class="ipo-bt"><b>Curso IPO</b><small>UdL · Dr. Toni Granollers</small></span></a><nav class="ipo-nav"><a class="" href="index.html">Inicio</a><div class="ipo-dd"><a aria-haspopup="true" class="ipo-ddb on" href="pilares.html">Curso IPO<svg viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></a><div aria-label="Módulos de IPO" class="ipo-menu" role="menu"><div class="ipo-mh"><span>Plan Curricular</span><em>7 Módulos</em></div><div class="ipo-ml"><a class="ipo-mi" href="pilares.html" role="menuitem"><span><span class="ipo-n">01</span>M1: Fundamentos</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="modulo-2.html" role="menuitem"><span><span class="ipo-n">02</span>M2: Factor Humano</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="modulo-3.html" role="menuitem"><span><span class="ipo-n">03</span>M3: DCU (Centrado en Usuario)</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="modulo-4.html" role="menuitem"><span><span class="ipo-n">04</span>M4: Análisis de Requisitos</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="modulo-5.html" role="menuitem"><span><span class="ipo-n">05</span>M5: Prototipado</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="modulo-6.html" role="menuitem"><span><span class="ipo-n">06</span>M6: Evaluación</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="accesibilidad.html" role="menuitem"><span><span class="ipo-n">07</span>M7: Accesibilidad (WCAG)</span><span class="ipo-s">Acceder</span></a><a aria-disabled="true" class="ipo-mi off" href="#" role="menuitem"><span><span class="ipo-n">07.1</span>M7.1: Estilos de Interacción</span><span class="ipo-s">Próximamente</span></a><a aria-disabled="true" class="ipo-mi off" href="#" role="menuitem"><span><span class="ipo-n">07.2</span>M7.2: Diseño UI</span><span class="ipo-s">Próximamente</span></a></div></div></div><a href="conceptos.html">Explorar Conceptos</a><a href="mpiua.html">MPIu+a</a><a href="recursos.html">Recursos</a><a href="blog.html">Blog</a></nav><div class="ipo-right"><button class="ipo-btn" id="cmd-search-btn" type="button"><svg viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg><span>Buscar</span></button><button aria-label="Cambiar tema" class="ipo-ic" id="theme-toggle-btn" type="button"><svg viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path></svg></button><div class="ipo-prog"><svg style="color:#0059b5" viewbox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Progreso: <b id="global-progress-value">0%</b></div><div class="ipo-av"><svg viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></div></div></div></div>
+.ipo-mi{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:12px;font-size:14px;color:#5C3317 !important}
+.ipo-mi:hover{background:#EEE3D2}.ipo-mi>span:first-child{display:flex;align-items:center;gap:8px;font-weight:500;min-width:0}
+.ipo-n{min-width:20px;height:20px;padding:0 5px;border-radius:9999px;background:#F0122D;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.ipo-s{white-space:nowrap;font-size:10px;font-weight:600;color:#F0122D;background:rgba(240,18,45,.1);padding:2px 6px;border-radius:6px;flex:none}
+.ipo-mi.off .ipo-n{background:#D9CCB8}.ipo-mi.off{color:#73665A !important}.ipo-mi.off .ipo-s{color:#73665A;background:#F3E9DA}
+@media(max-width:767px){.ipo-btn span,.ipo-btn kbd,.ipo-prog{display:none}.ipo-bt small{display:none}}</style><div class="ipo-top"><a class="ipo-brand" href="index.html"><img class="ipo-logo" src="img/logo-ipo.png" alt="" width="36" height="36"><span class="ipo-bt"><b>Curso IPO</b><small>UdL · Dr. Toni Granollers</small></span></a><nav class="ipo-nav"><a class="" href="index.html">Inicio</a><div class="ipo-dd"><a aria-haspopup="true" class="ipo-ddb on" href="pilares.html">Curso IPO<svg viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></a><div aria-label="Módulos de IPO" class="ipo-menu" role="menu"><div class="ipo-mh"><span>Plan Curricular</span><em>7 Módulos</em></div><div class="ipo-ml"><a class="ipo-mi" href="pilares.html" role="menuitem"><span><span class="ipo-n">01</span>M1: Fundamentos</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="modulo-2.html" role="menuitem"><span><span class="ipo-n">02</span>M2: Factor Humano</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="modulo-3.html" role="menuitem"><span><span class="ipo-n">03</span>M3: DCU (Centrado en Usuario)</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="modulo-4.html" role="menuitem"><span><span class="ipo-n">04</span>M4: Análisis de Requisitos</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="modulo-5.html" role="menuitem"><span><span class="ipo-n">05</span>M5: Prototipado</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="modulo-6.html" role="menuitem"><span><span class="ipo-n">06</span>M6: Evaluación</span><span class="ipo-s">Acceder</span></a><a class="ipo-mi" href="accesibilidad.html" role="menuitem"><span><span class="ipo-n">07</span>M7: Accesibilidad (WCAG)</span><span class="ipo-s">Acceder</span></a><a aria-disabled="true" class="ipo-mi off" href="#" role="menuitem"><span><span class="ipo-n">07.1</span>M7.1: Estilos de Interacción</span><span class="ipo-s">Próximamente</span></a><a aria-disabled="true" class="ipo-mi off" href="#" role="menuitem"><span><span class="ipo-n">07.2</span>M7.2: Diseño UI</span><span class="ipo-s">Próximamente</span></a></div></div></div><a href="conceptos.html">Explorar Conceptos</a><a href="mpiua.html">MPIu+a</a><a href="recursos.html">Recursos</a><a href="blog.html">Blog</a></nav><div class="ipo-right"><button class="ipo-btn" id="cmd-search-btn" type="button"><svg viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg><span>Buscar</span></button><button aria-label="Cambiar tema" class="ipo-ic" id="theme-toggle-btn" type="button"><svg viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path></svg></button><div class="ipo-prog"><svg style="color:#C8102A" viewbox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Progreso: <b id="global-progress-value">0%</b></div><div class="ipo-av"><svg viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></div></div></div></div>
 <!-- Breadcrumbs -->
-<div class="py-2 border-t border-[#eeedf3] text-xs text-[#414753] flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
-<a class="hover:text-[#0071e3] transition-colors" href="index.html">Inicio</a>
-<span class="text-[#c7c5d0]">/</span>
-<a class="hover:text-[#0071e3] transition-colors" href="index.html">Curso IPO</a>
-<span class="text-[#c7c5d0]">/</span>
+<div class="py-2 border-t border-[#F3E9DA] text-xs text-[#4A3F35] flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+<a class="hover:text-[#F0122D] transition-colors" href="index.html">Inicio</a>
+<span class="text-[#D9CCB8]">/</span>
+<a class="hover:text-[#F0122D] transition-colors" href="index.html">Curso IPO</a>
+<span class="text-[#D9CCB8]">/</span>
 <span>Módulo 1: Fundamentos</span>
-<span class="text-[#c7c5d0]">/</span>
-<a class="hover:text-[#0071e3] transition-colors" href="usabilidad.html">Usabilidad</a>
-<span class="text-[#c7c5d0]">/</span>
-<span class="text-[#0071e3] font-semibold">01 Definición</span>
+<span class="text-[#D9CCB8]">/</span>
+<a class="hover:text-[#F0122D] transition-colors" href="usabilidad.html">Usabilidad</a>
+<span class="text-[#D9CCB8]">/</span>
+<span class="text-[#F0122D] font-semibold">01 Definición</span>
 </div>
 <!-- Secondary Nav: 6 Lessons -->
-<div class="py-2 border-t border-[#eeedf3] flex items-center gap-2 overflow-x-auto">
-<a class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0071e3] text-white shadow-sm flex items-center gap-1.5 shrink-0" href="usabilidad-01-definicion.html">
+<div class="py-2 border-t border-[#F3E9DA] flex items-center gap-2 overflow-x-auto">
+<a class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F0122D] text-white shadow-sm flex items-center gap-1.5 shrink-0" href="usabilidad-01-definicion.html">
 <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
 <span>01 Definición</span>
 </a>
-<a class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#f4f3f8] text-[#414753] hover:text-[#1a1b1f] hover:bg-[#eeedf3] transition shrink-0" href="usabilidad-02-importancia.html">
+<a class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#F8F0E3] text-[#4A3F35] hover:text-[#5C3317] hover:bg-[#F3E9DA] transition shrink-0" href="usabilidad-02-importancia.html">
         02 Importancia
       </a>
-<a class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#f4f3f8] text-[#414753] hover:text-[#1a1b1f] hover:bg-[#eeedf3] transition shrink-0" href="usabilidad-03-beneficios.html">
+<a class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#F8F0E3] text-[#4A3F35] hover:text-[#5C3317] hover:bg-[#F3E9DA] transition shrink-0" href="usabilidad-03-beneficios.html">
         03 Beneficios
       </a>
-<a class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#f4f3f8] text-[#414753] hover:text-[#1a1b1f] hover:bg-[#eeedf3] transition shrink-0" href="usabilidad-04-atributos.html">
+<a class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#F8F0E3] text-[#4A3F35] hover:text-[#5C3317] hover:bg-[#F3E9DA] transition shrink-0" href="usabilidad-04-atributos.html">
         04 Atributos
       </a>
-<a class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#f4f3f8] text-[#414753] hover:text-[#1a1b1f] hover:bg-[#eeedf3] transition shrink-0" href="usabilidad-05-calidad-software.html">
+<a class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#F8F0E3] text-[#4A3F35] hover:text-[#5C3317] hover:bg-[#F3E9DA] transition shrink-0" href="usabilidad-05-calidad-software.html">
         05 Calidad Software
       </a>
-<a class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#f4f3f8] text-[#414753] hover:text-[#1a1b1f] hover:bg-[#eeedf3] transition shrink-0" href="usabilidad-06-usabilidad-web.html">
+<a class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#F8F0E3] text-[#4A3F35] hover:text-[#5C3317] hover:bg-[#F3E9DA] transition shrink-0" href="usabilidad-06-usabilidad-web.html">
         06 Usabilidad Web
       </a>
 </div>
@@ -165,54 +165,54 @@ body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-seri
 <!-- ================= SECCIÓN 4: MATRIZ SINÓPTICA ================= -->
 <!-- ================= SECCIÓN 5: LABORATORIO DE AUTOEVALUACIÓN Y GAMIFICACIÓN ================= -->
 <section class="scroll-mt-32" id="laboratorio-gamificacion">
-<div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#0071e3]/30 shadow-md"><!-- Encabezado de la suite de Gamificación exactamente estilo Usabilidad 03 -->
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#dad9df] mb-6">
+<div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#F0122D]/30 shadow-md"><!-- Encabezado de la suite de Gamificación exactamente estilo Usabilidad 03 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E2D5C0] mb-6">
 <div class="flex items-center gap-3.5">
-<div class="w-12 h-12 rounded-2xl bg-[#0071e3] text-white flex items-center justify-center shadow-sm shrink-0">
+<div class="w-12 h-12 rounded-2xl bg-[#F0122D] text-white flex items-center justify-center shadow-sm shrink-0">
 <span class="material-symbols-outlined text-[28px]">sports_esports</span>
 </div>
 <div>
 <div class="flex items-center gap-2">
-<span class="px-2 py-0.5 rounded bg-[#d7e2ff] text-[#0059b5] font-mono text-[11px] font-bold uppercase tracking-wider">
+<span class="px-2 py-0.5 rounded bg-[#FDE0E4] text-[#C8102A] font-mono text-[11px] font-bold uppercase tracking-wider">
                 JUEGO 1 · TODO EN UNO
               </span>
-<span class="text-[#c7c5d0]">•</span>
-<span class="text-xs font-bold text-[#0071e3]">Módulo 1 · 01 Definición</span>
+<span class="text-[#D9CCB8]">•</span>
+<span class="text-xs font-bold text-[#F0122D]">Módulo 1 · 01 Definición</span>
 </div>
-<h1 class="text-xl sm:text-2xl font-extrabold text-[#1a1b1f] mt-0.5">
+<h1 class="text-xl sm:text-2xl font-extrabold text-[#5C3317] mt-0.5">
               Test, flashcards y huecos
             </h1>
-<p class="text-xs sm:text-sm text-[#414753] mt-0.5">Todo junto: test interactivo, flashcards con giro 3D y textos con huecos para rellenar sobre conceptos, normas ISO 9241, efectividad, eficiencia y satisfacción.</p>
+<p class="text-xs sm:text-sm text-[#4A3F35] mt-0.5">Todo junto: test interactivo, flashcards con giro 3D y textos con huecos para rellenar sobre conceptos, normas ISO 9241, efectividad, eficiencia y satisfacción.</p>
 </div>
 </div>
-<div class="flex flex-col items-end gap-1 font-mono text-xs bg-[#f4f3f8] px-4 py-2.5 rounded-xl border border-[#dad9df] self-start md:self-auto shrink-0">
-<div class="flex items-center gap-1.5 font-bold text-[#1a1b1f]">
-<span class="material-symbols-outlined text-[#0071e3] text-[18px]">verified</span>
+<div class="flex flex-col items-end gap-1 font-mono text-xs bg-[#F8F0E3] px-4 py-2.5 rounded-xl border border-[#E2D5C0] self-start md:self-auto shrink-0">
+<div class="flex items-center gap-1.5 font-bold text-[#5C3317]">
+<span class="material-symbols-outlined text-[#F0122D] text-[18px]">verified</span>
 <span>24 preguntas · 16 tarjetas · 9 textos</span>
 </div>
-<span class="text-[11px] text-[#717785]">Contenido temático completo</span>
+<span class="text-[11px] text-[#73665A]">Contenido temático completo</span>
 </div>
 </div>
 <!-- Barra de pestañas interactiva idéntica a Usabilidad 03 -->
-<div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-2 border-b border-[#eeedf3]">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-2 border-b border-[#F3E9DA]">
 <div class="flex flex-wrap items-center gap-2">
-<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-[#0071e3] text-white shadow-sm transition hover:bg-[#0059b5]" type="button">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-[#F0122D] text-white shadow-sm transition hover:bg-[#C8102A]" type="button">
 <span class="material-symbols-outlined text-[16px]">quiz</span>
 <span>Test interactivo</span>
-<span class="w-5 h-5 rounded-full bg-white text-[#0071e3] flex items-center justify-center text-[10px] font-mono font-bold">24</span>
+<span class="w-5 h-5 rounded-full bg-white text-[#F0122D] flex items-center justify-center text-[10px] font-mono font-bold">24</span>
 </button>
-<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#f4f3f8] text-[#414753] border border-[#dad9df] hover:bg-[#eeedf3] hover:text-[#1a1b1f] transition" type="button">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#F8F0E3] text-[#4A3F35] border border-[#E2D5C0] hover:bg-[#F3E9DA] hover:text-[#5C3317] transition" type="button">
 <span class="material-symbols-outlined text-[16px]">style</span>
 <span>Flashcards 3D</span>
-<span class="px-1.5 py-0.2 rounded-full bg-[#e9e7ed] text-[#414753] text-[10px] font-mono font-bold">16</span>
+<span class="px-1.5 py-0.2 rounded-full bg-[#EEE3D2] text-[#4A3F35] text-[10px] font-mono font-bold">16</span>
 </button>
-<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#f4f3f8] text-[#414753] border border-[#dad9df] hover:bg-[#eeedf3] hover:text-[#1a1b1f] transition" type="button">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#F8F0E3] text-[#4A3F35] border border-[#E2D5C0] hover:bg-[#F3E9DA] hover:text-[#5C3317] transition" type="button">
 <span class="material-symbols-outlined text-[16px]">edit_note</span>
 <span>Rellenar huecos</span>
-<span class="px-1.5 py-0.2 rounded-full bg-[#e9e7ed] text-[#414753] text-[10px] font-mono font-bold">9</span>
+<span class="px-1.5 py-0.2 rounded-full bg-[#EEE3D2] text-[#4A3F35] text-[10px] font-mono font-bold">9</span>
 </button>
 </div>
-<div class="hidden sm:flex items-center gap-1.5 text-xs font-mono text-[#717785]">
+<div class="hidden sm:flex items-center gap-1.5 text-xs font-mono text-[#73665A]">
 <span class="material-symbols-outlined text-[16px]">keyboard</span>
 <span>Atajos de teclado habilitados</span>
 </div>
@@ -225,33 +225,33 @@ body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-seri
 <!-- ================= SECCIÓN 6: REFERENCIAS BIBLIOGRÁFICAS ================= -->
 <!-- ACCIONES INFERIORES DE NAVEGACIÓN -->
 <footer class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#1a1b1f] hover:bg-[#f4f3f8] text-xs font-semibold border border-[#dad9df] shadow-sm transition" href="usabilidad.html"><span class="material-symbols-outlined text-[16px]">arrow_back</span><span>Volver al Índice de Usabilidad</span></a>
-<span class="text-xs font-mono text-[#717785]">Capítulo 01 de 06</span>
-<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0071e3] text-white hover:bg-[#0059b5] text-xs font-bold shadow-[0_2px_10px_rgba(0,113,227,0.25)] transition" href="usabilidad-02-importancia.html">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#5C3317] hover:bg-[#F8F0E3] text-xs font-semibold border border-[#E2D5C0] shadow-sm transition" href="usabilidad.html"><span class="material-symbols-outlined text-[16px]">arrow_back</span><span>Volver al Índice de Usabilidad</span></a>
+<span class="text-xs font-mono text-[#73665A]">Capítulo 01 de 06</span>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F0122D] text-white hover:bg-[#C8102A] text-xs font-bold shadow-[0_2px_10px_rgba(240,18,45,0.25)] transition" href="usabilidad-02-importancia.html">
 <span>Siguiente: 02 Importancia de la Usabilidad</span>
 <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
 </footer>
 </main>
 <!-- ================= PIE DE PÁGINA INSTITUCIONAL ================= -->
-<footer class="w-full bg-white border-t border-[#dad9df] mt-12">
+<footer class="w-full bg-white border-t border-[#E2D5C0] mt-12">
 <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
 <div>
-<div class="font-bold text-sm text-[#1a1b1f]">Plataforma Educativa de Interacción Persona-Ordenador</div>
-<div class="text-xs text-[#414753] mt-0.5">Universitat de Lleida (UdL) · Cátedra de Usabilidad y Accesibilidad</div>
-<div class="text-xs text-[#414753]">Dirección docente e investigadora: Dr. Toni Granollers</div>
+<div class="font-bold text-sm text-[#5C3317]">Plataforma Educativa de Interacción Persona-Ordenador</div>
+<div class="text-xs text-[#4A3F35] mt-0.5">Universitat de Lleida (UdL) · Cátedra de Usabilidad y Accesibilidad</div>
+<div class="text-xs text-[#4A3F35]">Dirección docente e investigadora: Dr. Toni Granollers</div>
 </div>
-<div class="flex flex-wrap gap-2 text-xs font-mono text-[#414753]">
-<span class="px-2.5 py-1 rounded bg-[#f4f3f8] border border-[#dad9df]">UdL</span>
-<span class="px-2.5 py-1 rounded bg-[#f4f3f8] border border-[#dad9df]">GRIHO</span>
-<span class="px-2.5 py-1 rounded bg-[#f4f3f8] border border-[#dad9df]">AIPO</span>
-<span class="px-2.5 py-1 rounded bg-[#f4f3f8] border border-[#dad9df]">ACM SIGCHI</span>
+<div class="flex flex-wrap gap-2 text-xs font-mono text-[#4A3F35]">
+<span class="px-2.5 py-1 rounded bg-[#F8F0E3] border border-[#E2D5C0]">UdL</span>
+<span class="px-2.5 py-1 rounded bg-[#F8F0E3] border border-[#E2D5C0]">GRIHO</span>
+<span class="px-2.5 py-1 rounded bg-[#F8F0E3] border border-[#E2D5C0]">AIPO</span>
+<span class="px-2.5 py-1 rounded bg-[#F8F0E3] border border-[#E2D5C0]">ACM SIGCHI</span>
 </div>
 </div>
-<div class="pt-4 border-t border-[#eeedf3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#717785]">
+<div class="pt-4 border-t border-[#F3E9DA] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#73665A]">
 <div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-[#0071e3]">verified_user</span>
+<span class="material-symbols-outlined text-[16px] text-[#F0122D]">verified_user</span>
 <span>Conformidad de Accesibilidad WCAG 2.2 Nivel AA</span>
 </div>
 <div>
@@ -465,7 +465,7 @@ function Cards(view){
     const c = deck[i];
     const fc = h('div',{class:'fc', onclick:()=>fc.classList.toggle('flip')},
       h('div',{class:'fc-in'},
-        h('div',{class:'face front'}, h('span',{class:'eyebrow',style:'font-size:12px;font-weight:700;color:#0071e3;text-transform:uppercase;letter-spacing:.04em'},'Concepto clave'), h('h2',{style:'margin-top:8px'}, c.f), h('div',{class:'hint'},'Pulsa para girar')),
+        h('div',{class:'face front'}, h('span',{class:'eyebrow',style:'font-size:12px;font-weight:700;color:#F0122D;text-transform:uppercase;letter-spacing:.04em'},'Concepto clave'), h('h2',{style:'margin-top:8px'}, c.f), h('div',{class:'hint'},'Pulsa para girar')),
         h('div',{class:'face back'}, h('div',{}, c.b), h('div',{class:'hint'},'Pulsa para volver'))));
     view.append(
       h('div',{class:'meta'}, h('span',{},`Tarjeta ${i+1} / ${deck.length}`), h('span',{},`Sabidas: ${known.size} / ${FLASHCARDS.length}`)),
@@ -513,8 +513,8 @@ function Gaps(view){
   const scoreEl = h('span',{class:'gapscore'});
   view.append(
     h('div',{class:'card',style:'margin-bottom:14px'},
-      h('b',{style:'font-size:14px;color:#1a1b1f'},'Banco de palabras'),
-      h('p',{class:'sub',style:'margin:4px 0 0;font-size:13px;color:#414753'},'Escribe la palabra que falta en cada hueco. Da igual si pones tildes o mayúsculas. Pulsa Enter para pasar al siguiente.'),
+      h('b',{style:'font-size:14px;color:#5C3317'},'Banco de palabras'),
+      h('p',{class:'sub',style:'margin:4px 0 0;font-size:13px;color:#4A3F35'},'Escribe la palabra que falta en cada hueco. Da igual si pones tildes o mayúsculas. Pulsa Enter para pasar al siguiente.'),
       h('div',{class:'bank'}, chips)),
     ...paras,
     h('div',{class:'row'}, scoreEl,
@@ -542,4 +542,4 @@ function Gaps(view){
 render();
 })();
 </script>
-<a href="usabilidad-01-definicion.html" style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#0059b5;color:#fff;padding:10px 16px;border-radius:9999px;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Volver a la lección</a><script src="persist.js?v=6" defer></script></body></html>
+<a href="usabilidad-01-definicion.html" style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#C8102A;color:#fff;padding:10px 16px;border-radius:9999px;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Volver a la lección</a><script src="persist.js?v=6" defer></script></body></html>
