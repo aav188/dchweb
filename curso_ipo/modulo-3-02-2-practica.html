@@ -808,7 +808,7 @@
         styleClass += "bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer";
       } else {
         if (idx === qData.correct) {
-          styleClass += "bg-surface-container text-tertiary font-semibold";
+          styleClass += "bg-green-50 text-green-950 ring-1 ring-green-400 font-semibold";
         } else if (idx === userAnswer) {
           styleClass += "bg-error-container text-on-error-container";
         } else {
@@ -825,7 +825,7 @@
       if (!isAnswered) {
         badgeStyle += "bg-surface-container-highest text-on-surface";
       } else if (idx === qData.correct) {
-        badgeStyle += "bg-tertiary text-on-tertiary";
+        badgeStyle += "bg-green-600 text-white";
       } else if (idx === userAnswer) {
         badgeStyle += "bg-error text-on-error";
       } else {
@@ -837,7 +837,7 @@
           <span class="${badgeStyle}">${numBadge}</span>
           <span class="font-body-md text-body-md">${opt}</span>
         </div>
-        ${isAnswered && idx === qData.correct ? '<span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span>' : ''}
+        ${isAnswered && idx === qData.correct ? '<span class="material-symbols-outlined text-green-700 text-[20px]">check_circle</span>' : ''}
         ${isAnswered && idx === userAnswer && idx !== qData.correct ? '<span class="material-symbols-outlined text-error text-[20px]">cancel</span>' : ''}
       `;
 

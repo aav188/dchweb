@@ -879,8 +879,8 @@
       btn.classList.remove('hover:bg-surface-container');
 
       if (i === qData.correct) {
-        btn.className = "w-full text-left p-4 rounded-xl bg-primary/10 text-on-surface flex items-start gap-3.5 shadow-sm transition-all";
-        btn.querySelector('span:first-child').className = "w-7 h-7 rounded-lg bg-primary text-on-primary font-code-inline text-code-inline text-[13px] flex items-center justify-center shrink-0";
+        btn.className = "w-full text-left p-4 rounded-xl bg-green-50 text-green-950 ring-1 ring-green-400 flex items-start gap-3.5 shadow-sm transition-all";
+        btn.querySelector('span:first-child').className = "w-7 h-7 rounded-lg bg-green-600 text-white font-code-inline text-code-inline text-[13px] flex items-center justify-center shrink-0";
       } else if (i === index && !isCorrect) {
         btn.className = "w-full text-left p-4 rounded-xl bg-error-container/30 text-on-surface flex items-start gap-3.5 shadow-sm transition-all";
         btn.querySelector('span:first-child').className = "w-7 h-7 rounded-lg bg-error text-on-error font-code-inline text-code-inline text-[13px] flex items-center justify-center shrink-0";

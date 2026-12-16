@@ -716,8 +716,8 @@ function selectQuizAnswer(idx) {
   buttons.forEach((btn, bIdx) => {
     btn.onclick = null;
     if (bIdx === item.correct) {
-      btn.className = "quiz-option-btn w-full text-left p-space-md rounded-xl bg-primary-fixed text-on-primary-fixed flex items-start gap-space-sm shadow-sm";
-      btn.querySelector('span:first-child').className = "w-7 h-7 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-code-inline text-code-inline font-bold shrink-0";
+      btn.className = "quiz-option-btn w-full text-left p-space-md rounded-xl bg-green-50 text-green-950 ring-1 ring-green-400 flex items-start gap-space-sm shadow-sm";
+      btn.querySelector('span:first-child').className = "w-7 h-7 rounded-lg bg-green-600 text-white flex items-center justify-center font-code-inline text-code-inline font-bold shrink-0";
     } else if (bIdx === idx && !isCorrect) {
       btn.className = "quiz-option-btn w-full text-left p-space-md rounded-xl bg-error-container text-on-error-container flex items-start gap-space-sm";
       btn.querySelector('span:first-child').className = "w-7 h-7 rounded-lg bg-error text-on-error flex items-center justify-center font-code-inline text-code-inline font-bold shrink-0";

@@ -170,20 +170,20 @@
         const isGood = k === q.correctIdx;
         if (isGood) {
           hits++;
-          btns[k].className = 'flex items-start gap-3 w-full p-3.5 rounded-xl bg-surface-container-high text-on-surface text-left transition-all font-body-md text-body-md shadow-sm';
-          btns[k].querySelector('span').className = 'w-6 h-6 rounded-lg bg-primary-container text-on-primary-container font-code-inline text-code-inline font-bold flex items-center justify-center shrink-0 shadow-sm';
+          btns[k].className = 'flex items-start gap-3 w-full p-3.5 rounded-xl bg-green-50 text-green-950 ring-1 ring-green-400 text-left transition-all font-body-md text-body-md shadow-sm';
+          btns[k].querySelector('span').className = 'w-6 h-6 rounded-lg bg-green-600 text-white font-code-inline text-code-inline font-bold flex items-center justify-center shrink-0 shadow-sm';
         } else {
           wrong.push(q);
           btns[k].className = 'flex items-start gap-3 w-full p-3.5 rounded-xl bg-error-container text-on-error-container text-left transition-all font-body-md text-body-md';
           btns[k].querySelector('span').className = 'w-6 h-6 rounded-lg bg-error text-on-error font-code-inline text-code-inline font-bold flex items-center justify-center shrink-0';
           
-          btns[q.correctIdx].className = 'flex items-start gap-3 w-full p-3.5 rounded-xl bg-surface-container-high text-on-surface text-left font-body-md text-body-md shadow-sm';
-          btns[q.correctIdx].querySelector('span').className = 'w-6 h-6 rounded-lg bg-primary-container text-on-primary-container font-code-inline text-code-inline font-bold flex items-center justify-center shrink-0';
+          btns[q.correctIdx].className = 'flex items-start gap-3 w-full p-3.5 rounded-xl bg-green-50 text-green-950 ring-1 ring-green-400 text-left font-body-md text-body-md shadow-sm';
+          btns[q.correctIdx].querySelector('span').className = 'w-6 h-6 rounded-lg bg-green-600 text-white font-code-inline text-code-inline font-bold flex items-center justify-center shrink-0';
         }
 
         fbBox.className = `p-4 rounded-xl font-body-sm text-body-sm leading-relaxed ${isGood ? 'bg-surface-container-high text-on-surface' : 'bg-surface-container-high text-on-surface'}`;
         fbBox.innerHTML = `
-          <div class="flex items-center gap-1.5 font-headline-sm text-headline-sm ${isGood ? 'text-primary' : 'text-error'} mb-1">
+          <div class="flex items-center gap-1.5 font-headline-sm text-headline-sm ${isGood ? 'text-green-700' : 'text-error'} mb-1">
             <span class="material-symbols-outlined text-[20px]">${isGood ? 'check_circle' : 'cancel'}</span>
             <span>${isGood ? '¡Correcto!' : 'Respuesta incorrecta'}</span>
           </div>

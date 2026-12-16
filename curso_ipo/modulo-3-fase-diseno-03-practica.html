@@ -938,8 +938,8 @@ function selectQuizOption(choiceIdx) {
   q.options.forEach((_, optIdx) => {
     const btn = document.getElementById(`quiz-opt-${optIdx}`);
     if (optIdx === q.correct) {
-      btn.className = "w-full text-left p-4 rounded-xl bg-primary-fixed text-on-primary-fixed-variant transition-all flex items-start gap-3 border-0";
-      btn.querySelector('span:first-child').className = "w-7 h-7 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-code-inline text-label-md font-bold shrink-0";
+      btn.className = "w-full text-left p-4 rounded-xl bg-green-50 text-green-950 ring-1 ring-green-400 transition-all flex items-start gap-3 border-0";
+      btn.querySelector('span:first-child').className = "w-7 h-7 rounded-lg bg-green-600 text-white flex items-center justify-center font-code-inline text-label-md font-bold shrink-0";
     } else if (optIdx === choiceIdx && !isCorrect) {
       btn.className = "w-full text-left p-4 rounded-xl bg-error-container text-on-error-container transition-all flex items-start gap-3 border-0";
       btn.querySelector('span:first-child').className = "w-7 h-7 rounded-lg bg-error text-on-error flex items-center justify-center font-code-inline text-label-md font-bold shrink-0";

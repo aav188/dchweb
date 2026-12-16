@@ -779,9 +779,9 @@
         const circle = btn.querySelector('.material-symbols-outlined');
         btn.disabled = true;
         if (i === current.answer) {
-          btn.className = "w-full text-left p-space-md rounded-xl bg-surface-container-lowest text-on-surface flex items-center justify-between shadow-sm";
+          btn.className = "w-full text-left p-space-md rounded-xl bg-green-50 text-green-950 ring-1 ring-green-400 flex items-center justify-between shadow-sm";
           circle.innerText = "check_circle";
-          circle.className = "material-symbols-outlined text-primary text-[20px]";
+          circle.className = "material-symbols-outlined text-green-700 text-[20px]";
         } else if (i === quizSelectedOption && !isCorrect) {
           btn.className = "w-full text-left p-space-md rounded-xl bg-error-container text-on-error-container flex items-center justify-between";
           circle.innerText = "cancel";
